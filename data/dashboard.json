@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-13T21:50:36Z",
+  "generated_at": "2026-12-13T21:53:53Z",
   "stage_gates": [
     14,
     45,
@@ -170,15 +170,15 @@
     {
       "slug": "eu-accessibility-statement",
       "name": "EU Accessibility Statement",
-      "problem": "EU small businesses must publish an accessibility statement (EAA, in force since June 2025) and don't know how",
-      "audience": "EU/NL/DE small web shops and agencies",
-      "stage": "building",
-      "url": null,
+      "problem": "EU small businesses and web shops need an accessibility statement under the European Accessibility Act",
+      "audience": "NL/DE/EU small businesses, web shops and agencies",
+      "stage": "live",
+      "url": "https://gerardd95.github.io/eu-accessibility-statement/",
       "repos": [
         "GerardD95/eu-accessibility-statement"
       ],
-      "launched": null,
-      "next_review": null,
+      "launched": "2026-12-13",
+      "next_review": "2027-01-10",
       "verdict": null,
       "next_action": null,
       "metrics": {
@@ -194,7 +194,7 @@
     {
       "date": "2026-12-13",
       "product": "eu-accessibility-statement",
-      "text": "Approved: accessibility statement generator"
+      "text": "Launched: free accessibility statement generator in Dutch, German and English, with sourced guides"
     },
     {
       "date": "2026-12-13",
