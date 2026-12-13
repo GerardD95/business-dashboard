@@ -13,11 +13,13 @@ REG=$(gh api "repos/$REG_REPO/contents/registry.json" -H "Accept: application/vn
 jq -n --argjson reg "$REG" --slurpfile old "$OUT" --arg now "$(date -u +%FT%TZ)" '
   ($old[0] // {}) as $o
   | ($o.products // [] | map({key: .slug, value: .}) | from_entries) as $prev
+  | ([ $reg.ideas[].slug ]) as $regslugs
+  | ([ $reg.ideas[] | (.repo // "") | split(",")[] | gsub("^\\s+|\\s+$"; "") | select(length > 0) ]) as $regrepos
   | {
     schema_version: 1,
     generated_at: $now,
     stage_gates: [14, 45, 90, 180],
-    products: [ $reg.ideas[]
+    products: ([ $reg.ideas[]
       | select(.stage != "killed" and .stage != "idea")
       | . as $i
       | ($prev[$i.slug] // {}) as $p
@@ -33,7 +35,10 @@ jq -n --argjson reg "$REG" --slurpfile old "$OUT" --arg now "$(date -u +%FT%TZ)"
           next_review: ($i.next_review // null),
           verdict: ($p.verdict // null),
           metrics: ($p.metrics // {weekly_visitors: 0, search_impressions: 0, conversions: 0, revenue: 0, notes: ""})
-        } ],
+        } ]
+      + [ ($o.products // [])[] | select(.provisional == true)
+          | select(([.slug] | inside($regslugs)) | not)
+          | select(any(.repos[]; . as $r | $regrepos | index($r)) | not) ]),
     activity: ([ $reg.ideas[] | . as $i | ($i.decision_log // [])[]
       | { date: .[0:10], product: $i.slug, text: (.[11:]) } ]
       | sort_by(.date) | reverse | .[0:30]),

@@ -9,6 +9,7 @@ Static vanilla JS (`index.html`, `app.js`, `style.css`). It loads `data/dashboar
 1. **Registry sync (coordinator, daily):** `scripts/sync-from-registry.sh --push` reads the PRIVATE `GerardD95/business-portfolio-registry` `registry.json` through `gh` auth, strips it to the sanitized shape, writes `data/dashboard.json`, and with `--push` commits and pushes. Existing `metrics` and `verdict` values per product (matched by `slug`) and the `github` block are preserved. Requires `gh` and `jq`.
 2. **Metrics (coordinator):** edit `products[].metrics` / `products[].verdict` in `data/dashboard.json` (e.g. `jq '(.products[]|select(.slug=="pricing-watch")|.metrics.weekly_visitors)=120' ...`), then commit and push. Sync keeps them.
 3. **GitHub refresh (automatic):** `.github/workflows/refresh.yml` runs every 6 h (and on demand) and rewrites the `github` block + `github_refreshed_at`. Traffic API is not public, so it is skipped.
+4. **Auto-discovery (automatic):** the same run lists public `GerardD95` repos with topic `business-portfolio` (excluding this repo, archived repos and repos also topic-tagged `infrastructure`). A repo that is not yet in any product's `repos` (and whose name is not an existing `slug`) is added as a provisional product with `provisional: true`: `slug` = repo name, `name` title-cased, `problem` = repo description, `repos` = [repo]. If its Pages/homepage URL answers HTTP 200 it becomes `stage: live` with `url` and `launched` = today; otherwise `stage: building`. Provisional `building` entries are promoted once Pages answers 200. `scripts/sync-from-registry.sh` keeps provisional products that the registry does not know yet; once the registry has an entry with the same slug (or listing the same repo) the registry entry replaces it and the flag disappears. The UI shows an "auto-discovered" warning on provisional products. Test offline with `DISCOVERY_FIXTURE=file.json scripts/refresh-github-stats.sh` (file = JSON array shaped like `users/<owner>/repos`); set `SKIP_DISCOVERY=1` to disable.
 
 Never commit secrets or private registry details (source, next-step plans, internal notes) here; the repo is public.
 
@@ -29,12 +30,14 @@ Never commit secrets or private registry details (source, next-step plans, inter
     "launched": "YYYY-MM-DD or null",
     "next_review": "YYYY-MM-DD or null",
     "verdict": "on track | watch | at risk | kill candidate | null",
+    "provisional": "true only for auto-discovered products; omitted otherwise",
     "metrics": {
       "weekly_visitors": 0,
       "search_impressions": 0,
       "conversions": 0,
       "revenue": 0,
-      "notes": "optional short text"
+      "notes": "optional short text",
+      "history": "optional [numbers]: weekly_visitors per week, oldest to newest, drives the sparkline"
     }
   }],
   "activity": [{ "date": "YYYY-MM-DD", "product": "slug", "text": "decision_log entry without date" }],
@@ -44,7 +47,7 @@ Never commit secrets or private registry details (source, next-step plans, inter
   "github_refreshed_at": "ISO-8601 UTC"
 }
 ```
-Notes: `verdict: null` defaults to `watch` (or `at risk` after day 90 with $0 and <100 weekly visitors). Totals (products per stage, revenue, visitors) are computed in the browser. Killed ideas go in `rejected` (sync also moves `stage: killed` entries there, using the last decision_log entry as the lesson).
+Notes: `verdict: null` shows no verdict word (status is computed: site down / CI failing / gate due within 7 days / review overdue / at-risk verdict raise attention; `at risk` is implied after day 90 with $0 and <100 weekly visitors). Zero visitors and impressions render greyed with an "Analytics not connected" hint. Totals (products per stage, revenue, visitors) are computed in the browser. Killed ideas go in `rejected` (sync also moves `stage: killed` entries there, using the last decision_log entry as the lesson).
 
 ## Local preview
 `python3 -m http.server` then open http://localhost:8000.
