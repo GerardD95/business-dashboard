@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-13T16:15:56Z",
+  "generated_at": "2026-12-13T16:22:55Z",
   "stage_gates": [
     14,
     45,
@@ -21,6 +21,7 @@
       "launched": "2026-12-13",
       "next_review": "2027-01-10",
       "verdict": null,
+      "next_action": null,
       "metrics": {
         "weekly_visitors": 0,
         "search_impressions": 0,
@@ -43,6 +44,7 @@
       "launched": "2026-12-13",
       "next_review": "2027-01-10",
       "verdict": null,
+      "next_action": null,
       "metrics": {
         "weekly_visitors": 0,
         "search_impressions": 0,
@@ -64,6 +66,7 @@
       "launched": "2026-12-13",
       "next_review": "2027-01-10",
       "verdict": null,
+      "next_action": null,
       "metrics": {
         "weekly_visitors": 0,
         "search_impressions": 0,
@@ -85,6 +88,7 @@
       "launched": "2026-12-13",
       "next_review": null,
       "verdict": null,
+      "next_action": null,
       "metrics": {
         "weekly_visitors": 0,
         "search_impressions": 0,

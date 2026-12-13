@@ -34,6 +34,7 @@ jq -n --argjson reg "$REG" --slurpfile old "$OUT" --arg now "$(date -u +%FT%TZ)"
           launched: ($i.launched // null),
           next_review: ($i.next_review // null),
           verdict: ($p.verdict // null),
+          next_action: ($p.next_action // null),
           metrics: ($p.metrics // {weekly_visitors: 0, search_impressions: 0, conversions: 0, revenue: 0, notes: ""})
         } ]
       + [ ($o.products // [])[] | select(.provisional == true)

@@ -30,6 +30,7 @@ Never commit secrets or private registry details (source, next-step plans, inter
     "launched": "YYYY-MM-DD or null",
     "next_review": "YYYY-MM-DD or null",
     "verdict": "on track | watch | at risk | kill candidate | null",
+    "next_action": "optional short owner-facing to-do, shown as Next: ... (sync copies it from the registry idea's next_action)",
     "provisional": "true only for auto-discovered products; omitted otherwise",
     "metrics": {
       "weekly_visitors": 0,
@@ -47,6 +48,8 @@ Never commit secrets or private registry details (source, next-step plans, inter
   "github_refreshed_at": "ISO-8601 UTC"
 }
 ```
+Writing tips: `decision_log` entries are shown to the owner, so write outcomes in plain language ("Pricing Watch: redesign shipped; waiting for review"), not builder process. Optional `metrics.history` is a list of weekly visitor numbers used for the sparkline and trend. The 6-hourly Action commits a GitHub stats snapshot, so the page shows CI/commit data even when the browser is rate-limited (banner then says CI is not verified live).
+
 Notes: `verdict: null` shows no verdict word (status is computed: site down / CI failing / gate due within 7 days / review overdue / at-risk verdict raise attention; `at risk` is implied after day 90 with $0 and <100 weekly visitors). Zero visitors and impressions render greyed with an "Analytics not connected" hint. Totals (products per stage, revenue, visitors) are computed in the browser. Killed ideas go in `rejected` (sync also moves `stage: killed` entries there, using the last decision_log entry as the lesson).
 
 ## Local preview

@@ -10,6 +10,7 @@ const GATE_RULES = {
 };
 const STAGE_ORDER = ['scaling', 'improving', 'monitoring', 'live', 'building', 'approved', 'idea', 'killed'];
 const LEVEL_RANK = { bad: 0, warn: 1, idle: 2, ok: 3 };
+const LABEL = { ok: 'OK', warn: 'ATTENTION', bad: 'PROBLEM' };
 const BAD_VERDICTS = ['at risk', 'kill candidate'];
 
 function el(tag, attrs = {}, ...kids) {
@@ -29,15 +30,19 @@ const num = (n) => Number(n || 0).toLocaleString('en-US');
 const money = (n) => '$' + Number(n || 0).toLocaleString('en-US', { maximumFractionDigits: 2 });
 const fmtDate = (d) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
 const safeUrl = (u) => (/^https:\/\//i.test(u || '') ? u : null);
+const isDateOnly = (s) => /^\d{4}-\d\d-\d\d$/.test(s);
 function ago(iso) {
   if (!iso) return 'unknown';
-  const t = /^\d{4}-\d\d-\d\d$/.test(iso);
-  const s = (Date.now() - new Date(t ? iso + 'T12:00:00' : iso)) / 1000;
-  if (t && s < 86400 * 1.5) return 'today';
+  const s = (Date.now() - new Date(isDateOnly(iso) ? iso + 'T12:00:00' : iso)) / 1000;
   if (s < 90) return 'just now';
   if (s < 3600) return Math.round(s / 60) + ' min ago';
   if (s < 86400) return Math.round(s / 3600) + ' h ago';
   return Math.round(s / 86400) + ' d ago';
+}
+function absTime(iso) {
+  const d = new Date(isDateOnly(iso) ? iso + 'T12:00:00' : iso);
+  if (isDateOnly(iso)) return fmtDate(d);
+  return fmtDate(d) + ', ' + d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
 }
 
 // Live checks (8 s timeout each) ------------------------------------------
@@ -58,6 +63,10 @@ async function gh(path) {
   try { localStorage.setItem(key, JSON.stringify({ t: Date.now(), v })); } catch (_) {}
   return v;
 }
+function snapshotRepo(repo, d) {
+  const f = (d.github || {})[repo];
+  return f ? { repo, ...f, stale: true, asOf: d.github_refreshed_at } : { repo, unavailable: true };
+}
 async function repoHealth(repo, d) {
   try {
     const [i, c, r] = await Promise.all([gh('repos/' + repo), gh('repos/' + repo + '/commits?per_page=1'), gh('repos/' + repo + '/actions/runs?per_page=1')]);
@@ -68,10 +77,7 @@ async function repoHealth(repo, d) {
       last_commit_message: c[0] && c[0].commit.message.split('\n')[0],
       workflow: run ? { status: run.status, conclusion: run.conclusion } : null
     };
-  } catch (_) {
-    const f = (d.github || {})[repo];
-    return f ? { repo, ...f, stale: true, asOf: d.github_refreshed_at } : { repo, unavailable: true };
-  }
+  } catch (_) { return snapshotRepo(repo, d); }
 }
 async function siteCheck(url) {
   if (!safeUrl(url)) return { state: 'none' };
@@ -87,6 +93,8 @@ async function checkProduct(p, d) {
   const [site, repos] = await Promise.all([siteCheck(p.url), Promise.all((p.repos || []).map((r) => repoHealth(r, d)))]);
   return { site, repos };
 }
+// Instant first paint: committed snapshot only, nothing live yet
+const snapshotHealth = (p, d) => ({ pending: true, site: { state: 'unknown' }, repos: (p.repos || []).map((r) => snapshotRepo(r, d)) });
 
 // Status logic ---------------------------------------------------------------
 function gateInfo(p, gates) {
@@ -102,15 +110,19 @@ function verdictOf(p, g) {
   if (g && g.days >= 90 && !m.revenue && (m.weekly_visitors || 0) < 100) return 'at risk';
   return null;
 }
+const hasAnalytics = (p) => { const m = p.metrics || {}; return !!(m.weekly_visitors || m.search_impressions || m.conversions || m.revenue); };
+function verifiedHealth(h) {
+  return !!h && !h.pending && h.site.state !== 'unknown' && h.repos.every((r) => !r.stale && !r.unavailable);
+}
 function ciState(h) {
-  const repos = (h && h.repos || []).filter((r) => !r.unavailable);
-  if (!h) return { s: 'idle', t: '…' };
+  const repos = h.repos.filter((r) => !r.unavailable);
   if (!repos.length) return { s: 'idle', t: 'unavailable' };
   const runs = repos.map((r) => r.workflow).filter(Boolean);
+  const snap = repos.some((r) => r.stale) ? ' (snapshot)' : '';
   const failing = runs.find((w) => w.status === 'completed' && w.conclusion !== 'success');
-  if (failing) return { s: 'bad', t: 'failing' };
-  if (runs.some((w) => w.status !== 'completed')) return { s: 'warn', t: 'running' };
-  return runs.length ? { s: 'ok', t: 'passing' } : { s: 'idle', t: 'no runs' };
+  if (failing) return { s: 'bad', t: 'failing' + snap };
+  if (runs.some((w) => w.status !== 'completed')) return { s: 'warn', t: 'running' + snap };
+  return runs.length ? { s: snap ? 'idle' : 'ok', t: 'passing' + snap } : { s: 'idle', t: 'no runs' };
 }
 function evaluate(p, d, h) {
   const gates = d.stage_gates || [14, 45, 90, 180];
@@ -118,8 +130,9 @@ function evaluate(p, d, h) {
   const verdict = verdictOf(p, g);
   const issues = [];
   const ci = ciState(h);
-  const site = !h ? { s: 'idle', t: '…' } : h.site.state === 'up' ? { s: 'ok', t: h.site.code ? String(h.site.code) : 'up' }
-    : h.site.state === 'down' ? { s: 'bad', t: h.site.code ? String(h.site.code) : 'down' } : { s: 'idle', t: 'no site' };
+  const site = h.site.state === 'up' ? { s: 'ok', t: h.site.code ? String(h.site.code) : 'up' }
+    : h.site.state === 'down' ? { s: 'bad', t: h.site.code ? String(h.site.code) : 'down' }
+    : h.site.state === 'none' ? { s: 'idle', t: 'no site' } : { s: 'idle', t: 'checking' };
   if (site.s === 'bad') issues.push({ sev: 'bad', text: 'Site is down' });
   if (ci.s === 'bad') issues.push({ sev: 'bad', text: 'CI / deploy failing' });
   if (BAD_VERDICTS.includes(verdict)) issues.push({ sev: 'bad', text: verdict === 'kill candidate' ? 'Kill candidate: decide kill or pivot' : 'At risk: below gate bar' });
@@ -127,17 +140,20 @@ function evaluate(p, d, h) {
   if (p.next_review && new Date(p.next_review + 'T23:59:59') < Date.now()) issues.push({ sev: 'warn', text: 'Review overdue (' + p.next_review + ')' });
   if (p.provisional) issues.push({ sev: 'warn', text: 'Auto-discovered: not in the registry yet' });
   issues.sort((a, b) => (a.sev === 'bad' ? 0 : 1) - (b.sev === 'bad' ? 0 : 1));
-  let level = issues.length ? issues[0].sev : (h ? 'ok' : 'idle');
-  let reason;
+  const verified = verifiedHealth(h);
+  const level = issues.length ? issues[0].sev : verified ? 'ok' : 'idle';
+  const label = issues.length ? LABEL[issues[0].sev] : verified ? 'OK' : h.pending ? 'CHECKING' : 'UNVERIFIED';
+  let calm = null, reason = null;
   if (issues.length) reason = issues.map((i) => i.text).join(' · ');
   else {
     const v = verdict ? verdict[0].toUpperCase() + verdict.slice(1) + ' · ' : '';
-    if (!g) reason = 'Not launched yet';
-    else if (g.next && g.days < 14) reason = `${v}Day ${g.days}: too early to judge · gate d${g.next} in ${g.left} d`;
-    else if (g.next) reason = `${v}Day ${g.days} · next gate d${g.next} in ${g.left} d`;
-    else reason = `${v}Day ${g.days} · all gates passed`;
+    if (!g) calm = 'Not launched yet';
+    else if (g.next) calm = `Day ${g.days} of ${g.next} · verdict due ${fmtDate(g.date)}`;
+    else calm = `Day ${g.days} · all stage gates passed`;
+    reason = v + calm;
+    calm = v ? null : calm; // only collapse identical, verdict-free lines
   }
-  return { g, gates, verdict, issues, level, reason, site, ci };
+  return { g, gates, verdict, issues, level, label, reason, calm, site, ci, verified };
 }
 
 // Rendering ------------------------------------------------------------------
@@ -176,8 +192,10 @@ function gateBar(g, gates) {
   else rule.append(el('b', { text: 'All stage gates passed' }));
   return el('div', { class: 'gate' }, bar, rule);
 }
-function cell(cls, label, text) {
-  return el('div', { class: 'cell ' + cls }, el('i'), el('span', { class: 'k', text: label }), text);
+function cell(cls, label, text, title) {
+  const c = el('div', { class: 'cell ' + cls }, el('i'), el('span', { class: 'k', text: label }), text);
+  if (title) c.title = title;
+  return c;
 }
 function repoLabel(r, p) {
   if ((p.repos || []).length === 1) return 'Repo';
@@ -185,23 +203,42 @@ function repoLabel(r, p) {
   return 'Repo: ' + (name.startsWith(p.slug + '-') ? name.slice(p.slug.length + 1) : name.split('-').pop());
 }
 
-function buildRow(p, d, h, ev, open) {
+function buildRow(p, d, h, ev, ctx) {
   const m = p.metrics || {};
   const row = el('details', { class: 'row ' + ev.level });
   row.dataset.slug = p.slug;
-  if (open) row.open = true;
-  const repos = (h && h.repos || []).filter((r) => !r.unavailable);
+  if (ctx.open.has(p.slug)) row.open = true;
+  const repos = h.repos.filter((r) => !r.unavailable);
   const last = repos.map((r) => r.last_commit).filter(Boolean).sort().pop();
-  const zero = !m.weekly_visitors;
-  row.append(el('summary', {},
-    el('div', { class: 'pn' }, el('span', { class: 'name', text: p.name }), el('span', { class: 'stage', text: p.stage })),
-    el('div', { class: 'reason', text: ev.reason }),
+
+  const links = el('div', { class: 'ql' });
+  if (safeUrl(p.url)) links.append(el('a', { href: p.url, target: '_blank', rel: 'noopener', text: 'site ↗' }));
+  (p.repos || []).forEach((r) => links.append(el('a', { href: 'https://github.com/' + r, target: '_blank', rel: 'noopener', text: ((p.repos || []).length === 1 ? 'repo' : (repoLabel(r, p).slice(6) === 'site' ? 'repo' : repoLabel(r, p).slice(6))) + ' ↗' })));
+  const pn = el('div', { class: 'pn' },
+    el('div', {}, el('span', { class: 'name', text: p.name }), el('span', { class: 'lbl', text: ev.label })),
+    el('div', { class: 'sub' }, el('span', { text: p.stage }), links));
+
+  const rs = el('div', { class: 'reasoncell' });
+  if (!(ctx.collapseCalm && ev.calm)) rs.append(el('div', { class: 'reason', text: ev.reason }));
+  if (ev.g && ev.g.next) {
+    const pb = el('div', { class: 'pbar', 'aria-hidden': 'true' }, el('div', {}));
+    pb.firstChild.style.width = Math.min(100, (ev.g.days / ev.g.next) * 100) + '%';
+    pb.title = `Day ${ev.g.days} of ${ev.g.next}`;
+    rs.append(pb);
+  }
+  const action = p.next_action;
+  if (action) rs.append(el('div', { class: 'next', text: 'Next: ' + action }));
+
+  const sum = el('summary', {}, pn, rs,
     cell(ev.site.s, 'Site', ev.site.t),
-    cell(ev.ci.s, 'CI', ev.ci.t),
-    cell('nodot', 'Commit', last ? ago(last) : (h ? '–' : '…')),
-    cell('nodot' + (zero ? ' mut' : ''), 'Visitors', zero ? '–' : num(m.weekly_visitors)),
-    cell('nodot' + (m.revenue ? '' : ' mut'), 'Revenue', m.revenue ? money(m.revenue) : '$0'),
-    el('span', { class: 'chev', 'aria-hidden': 'true' })));
+    cell(ev.ci.s, 'CI', ev.ci.t, ev.ci.t.includes('snapshot') ? 'GitHub live check unavailable; last 6-hourly snapshot (' + ago(d.github_refreshed_at) + ')' : ''),
+    cell('nodot', 'Commit', last ? ago(last) : '–', last ? absTime(last) : ''));
+  if (ctx.analytics) {
+    sum.append(cell('nodot' + (m.weekly_visitors ? '' : ' mut'), 'Visitors', m.weekly_visitors ? num(m.weekly_visitors) : '–'),
+      cell('nodot' + (m.revenue ? '' : ' mut'), 'Revenue', m.revenue ? money(m.revenue) : '$0'));
+  }
+  sum.append(el('span', { class: 'chev', 'aria-hidden': 'true' }));
+  row.append(sum);
 
   const more = el('div', { class: 'more' });
   more.append(el('p', { text: p.problem || 'No description yet.' }));
@@ -212,105 +249,147 @@ function buildRow(p, d, h, ev, open) {
   more.append(el('div', { class: 'metrics' },
     metric('Visitors / week', num(m.weekly_visitors), el('div', {}, sparkline(m.history), el('div', { class: 'trend ' + trend.cls, text: trend.text }))),
     metric('Search impressions', num(m.search_impressions)), metric('Interest signals', num(m.conversions)), metric('Revenue', money(m.revenue))));
-  if (zero && !m.search_impressions) more.append(el('span', { class: 'todo', text: '⚠ Analytics not connected: zeros mean no data, not no traffic' }));
+  if (!hasAnalytics(p)) more.append(el('span', { class: 'todo', text: '⚠ Analytics not connected: zeros mean no data, not no traffic' }));
   if (m.notes) more.append(el('p', { class: 'aud', text: m.notes }));
   const chips = el('div', { class: 'chips' });
   if (repos.length) {
     chips.append(el('span', { class: 'chip', text: '★ ' + num(repos.reduce((a, r) => a + (r.stars || 0), 0)) }),
       el('span', { class: 'chip', text: num(repos.reduce((a, r) => a + (r.open_issues || 0), 0)) + ' open issues' }));
     const st = repos.find((r) => r.stale);
-    if (st) chips.append(el('span', { class: 'chip', text: 'GitHub live check unavailable (rate-limited): snapshot as of ' + ago(st.asOf) }));
-  } else if (h) chips.append(el('span', { class: 'chip', text: 'GitHub stats unavailable' }));
+    if (st) chips.append(el('span', { class: 'chip', text: 'Live GitHub check unavailable (rate-limited): snapshot as of ' + ago(st.asOf) }));
+  } else chips.append(el('span', { class: 'chip', text: 'GitHub stats unavailable' }));
   more.append(chips);
-  const links = el('div', { class: 'links' });
-  if (safeUrl(p.url)) links.append(el('a', { class: 'btn primary', href: p.url, target: '_blank', rel: 'noopener', text: 'Open site ↗' }));
-  (p.repos || []).forEach((r) => links.append(el('a', { class: 'btn', href: 'https://github.com/' + r, target: '_blank', rel: 'noopener', text: repoLabel(r, p) + ' ↗' })));
-  more.append(links);
+  const big = el('div', { class: 'links' });
+  if (safeUrl(p.url)) big.append(el('a', { class: 'btn primary', href: p.url, target: '_blank', rel: 'noopener', text: 'Open site ↗' }));
+  (p.repos || []).forEach((r) => big.append(el('a', { class: 'btn', href: 'https://github.com/' + r, target: '_blank', rel: 'noopener', text: repoLabel(r, p) + ' ↗' })));
+  more.append(big);
   row.append(more);
   return row;
 }
 
-function setFavicon(level) {
-  const c = { ok: '#2da44e', warn: '#d4a72c', bad: '#e5484d', idle: '#8b949e' }[level];
-  $('favicon').href = `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><circle cx="16" cy="16" r="12" fill="${c}"/></svg>`)}`;
+function setFavicon(color) {
+  $('favicon').href = `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><circle cx="16" cy="16" r="12" fill="${color}"/></svg>`)}`;
 }
-function renderBanner(items, pending, extraNote) {
+function renderBanner(items, mode, d) {
   const b = $('banner');
   const flagged = items.filter((i) => i.ev.issues.length);
   const bad = items.some((i) => i.ev.level === 'bad');
-  const level = pending ? 'idle' : flagged.length ? (bad ? 'bad' : 'warn') : 'ok';
-  b.className = 'banner ' + (pending ? 'load' : level);
-  if (pending) { $('bmain').textContent = `Checking ${items.length} product${items.length === 1 ? '' : 's'}…`; $('bsub').textContent = ''; }
-  else if (!flagged.length) { $('bmain').textContent = 'All healthy · nothing needs you'; $('bsub').textContent = extraNote || ''; }
-  else {
-    $('bmain').textContent = `${flagged.length} of ${items.length} need${flagged.length === 1 ? 's' : ''} attention`;
-    $('bsub').textContent = flagged.map((i) => `${i.p.name}: ${i.ev.issues[0].text}`).join(' · ');
+  let cls, main, sub = '', title, fav;
+  if (mode === 'pending') {
+    cls = 'load'; main = flagged.length ? `${flagged.length} of ${items.length} flagged in the saved snapshot` : 'Showing saved data';
+    sub = 'Running live checks…'; title = 'Portfolio status'; fav = '#8b949e';
+  } else if (flagged.length) {
+    cls = bad ? 'bad' : 'warn';
+    main = `${flagged.length} of ${items.length} need${flagged.length === 1 ? 's' : ''} attention`;
+    sub = flagged.map((i) => `${i.p.name}: ${i.ev.issues[0].text}`).join(' · ');
+    title = `${bad ? '●' : '⚠'} ${flagged.length} issue${flagged.length === 1 ? '' : 's'} · Portfolio`; fav = bad ? '#e5484d' : '#d4a72c';
+  } else if (items.every((i) => i.ev.verified)) {
+    cls = 'ok'; main = 'All healthy · nothing needs you'; title = '✓ Portfolio'; fav = '#2da44e';
+    sub = `${items.length} site${items.length === 1 ? '' : 's'} up, CI green`;
+  } else {
+    const sitesOk = items.every((i) => i.ev.site.s === 'ok' || i.ev.site.t === 'no site');
+    const ciSnap = items.some((i) => i.h.repos.some((r) => r.stale || r.unavailable));
+    cls = 'unk';
+    main = (sitesOk ? 'Sites up' : 'Site checks incomplete') + (ciSnap ? ' · CI not verified live' : '');
+    sub = ciSnap ? `GitHub live stats are rate-limited. Showing the snapshot from ${ago(d.github_refreshed_at)}; nothing in it is failing.` : 'Some checks did not complete.';
+    title = '◐ Portfolio · not fully verified'; fav = '#b08800';
   }
-  const n = flagged.length;
-  document.title = pending ? 'Portfolio status' : n ? `● ${n} issue${n === 1 ? '' : 's'} · Portfolio` : '✓ Portfolio';
-  setFavicon(pending ? 'idle' : level);
+  b.className = 'banner ' + cls;
+  $('bmain').textContent = main; $('bsub').textContent = sub;
+  document.title = title; setFavicon(fav);
+}
+
+function renderTotals(d, rows) {
+  const rev = d.products.reduce((a, p) => a + ((p.metrics || {}).revenue || 0), 0);
+  const vis = d.products.reduce((a, p) => a + ((p.metrics || {}).weekly_visitors || 0), 0);
+  const byStage = {};
+  d.products.forEach((p) => { byStage[p.stage] = (byStage[p.stage] || 0) + 1; });
+  const stages = STAGE_ORDER.filter((s) => byStage[s]).map((s) => `${byStage[s]} ${s}`).join(', ') || 'none';
+  const t = $('totals');
+  t.replaceChildren(el('div', {}, el('b', { text: `${d.products.length} products` }), ` (${stages}) · revenue `, el('b', { text: money(rev) }), ' · ', el('b', { text: num(vis) }), ' weekly visitors'));
+  const calm = rows.filter((r) => !r.ev.issues.length && r.ev.calm);
+  if (calm.length >= 2 && calm.length === rows.filter((r) => !r.ev.issues.length).length) {
+    const same = calm.every((r) => r.ev.calm === calm[0].ev.calm);
+    const gs = calm.map((r) => r.ev.g);
+    if (same) t.append(el('div', { class: 'tnote', text: `All ${calm.length} healthy rows: ${calm[0].ev.calm.replace(/^Day (\d+) of (\d+) · verdict due/, 'day $1 of $2, verdict due')}` }));
+    else if (gs.every((g) => g)) t.append(el('div', { class: 'tnote', text: `Day ${Math.min(...gs.map((g) => g.days))}–${Math.max(...gs.map((g) => g.days))}: first verdict due ${fmtDate(new Date(Math.min(...gs.filter((g) => g.date).map((g) => +g.date))))}` }));
+  }
+  if (!rows.some((r) => hasAnalytics(r.p))) t.append(el('div', { class: 'todo', text: '⚠ Next: connect analytics. No product reports visitors or impressions yet, so no gate can be judged.' }));
 }
 
 function renderActivity(d, items) {
   const entries = [];
   (d.activity || []).forEach((a) => entries.push({ slug: a.product, ts: a.date, text: a.text, kind: 'decision' }));
-  items.forEach((i) => (i.h ? i.h.repos : []).forEach((r) => {
+  items.forEach((i) => i.h.repos.forEach((r) => {
     if (r.last_commit) entries.push({ slug: i.p.slug, ts: r.last_commit, text: r.last_commit_message || 'commit', kind: 'commit' });
   }));
-  const key = (e) => (e.ts.length === 10 ? e.ts + 'T23:59:59Z' : e.ts);
+  const key = (e) => (isDateOnly(e.ts) ? e.ts + 'T23:59:59Z' : e.ts);
   entries.sort((a, b) => key(b).localeCompare(key(a)));
   const names = Object.fromEntries(items.map((i) => [i.p.slug, i.p.name]));
   const seen = new Set(), latest = [], rest = [];
   entries.forEach((e) => { if (!names[e.slug]) return; (seen.has(e.slug) ? rest : latest).push(e); seen.add(e.slug); });
-  const li = (e) => el('li', {}, el('b', { text: names[e.slug] }), el('span', { class: 'ev' }, el('span', { class: 'kind', text: e.kind }), e.text), el('span', { class: 't', text: ago(e.ts) }));
+  const varied = new Set(latest.map((e) => e.kind)).size > 1;
+  const li = (e, tag) => el('li', {}, el('b', { text: names[e.slug] }),
+    el('span', { class: 'ev' }, tag ? el('span', { class: 'kind', text: e.kind }) : null, e.text), el('span', { class: 't', title: ago(e.ts), text: absTime(e.ts) }));
   const ul = $('activity');
-  ul.replaceChildren(...latest.map(li));
+  ul.replaceChildren(...latest.map((e) => li(e, varied)));
   if (!latest.length) ul.append(el('li', { class: 'empty', text: 'Nothing yet. Decisions and commits will show up here.' }));
-  if (rest.length) ul.append(el('li', {}, el('details', {}, el('summary', { text: `Show history (${rest.length})` }), el('ul', { class: 'hist' }, ...rest.map(li)))));
+  if (rest.length) ul.append(el('li', {}, el('details', {}, el('summary', { text: `Show history (${rest.length})` }), el('ul', { class: 'hist' }, ...rest.map((e) => li(e, true))))));
 }
 
 // Main -------------------------------------------------------------------------
-let timer = null, busy = false;
+let busy = false, lastData = null;
 const prevLevel = {};
+const sortRows = (items) => items.slice().sort((a, b) => LEVEL_RANK[a.ev.level] - LEVEL_RANK[b.ev.level] || STAGE_ORDER.indexOf(a.p.stage) - STAGE_ORDER.indexOf(b.p.stage));
+
+function paint(d, items, mode) {
+  const rows = sortRows(items);
+  const open = new Set([...document.querySelectorAll('.row[open]')].map((r) => r.dataset.slug));
+  const analytics = d.products.some(hasAnalytics);
+  const list = $('products');
+  list.className = 'list' + (analytics ? '' : ' noan');
+  const ctx = { open, analytics, collapseCalm: rows.filter((r) => !r.ev.issues.length && r.ev.calm).length >= 2 && new Set(rows.filter((r) => !r.ev.issues.length).map((r) => r.ev.calm)).size === 1 };
+  renderBanner(rows, mode, d);
+  renderTotals(d, rows);
+  const head = el('div', { class: 'thead', 'aria-hidden': 'true' }, el('span', { text: 'Product' }), el('span', { text: 'Status' }), el('span', { text: 'Site' }), el('span', { text: 'CI' }), el('span', { text: 'Last commit' }));
+  if (analytics) head.append(el('span', { text: 'Visitors' }), el('span', { text: 'Revenue' }));
+  head.append(el('span'));
+  const built = rows.map((i) => {
+    const row = buildRow(i.p, d, i.h, i.ev, ctx);
+    if (mode !== 'pending' && prevLevel[i.p.slug] && prevLevel[i.p.slug] !== i.ev.level && i.ev.level === 'bad') row.classList.add('changed');
+    return row;
+  });
+  list.replaceChildren(...(rows.length ? [head, ...built] : [el('p', { class: 'empty', text: 'No products launched yet. They appear after the next registry sync.' })]));
+  renderActivity(d, rows);
+}
+
 async function load(manual) {
   if (busy) return; busy = true;
   const btn = $('refresh'); btn.classList.add('spin'); btn.textContent = 'Refreshing…';
   if (manual) Object.keys(localStorage).filter((k) => k.startsWith('gh:')).forEach((k) => localStorage.removeItem(k));
   try {
-    let d;
+    let d = null;
+    // instant paint from the last saved copy while the fresh one loads
+    if (!lastData) {
+      try { d = JSON.parse(localStorage.getItem('dash:last') || 'null'); } catch (_) {}
+      if (d && d.products) { lastData = d; paintSnapshot(d); }
+    }
     try {
       const r = await timed('data/dashboard.json?t=' + Date.now(), { cache: 'no-store' });
       if (!r.ok) throw new Error(r.status);
       d = await r.json();
+      try { localStorage.setItem('dash:last', JSON.stringify(d)); } catch (_) {}
     } catch (e) {
-      $('banner').className = 'banner bad';
-      $('bmain').textContent = 'Status unavailable'; $('bsub').textContent = navigator.onLine ? 'Could not load data/dashboard.json. Retrying every 5 min.' : 'You appear to be offline.';
-      setFavicon('bad'); document.title = '● Portfolio status unavailable';
-      $('products').replaceChildren(el('div', { class: 'error', role: 'alert', text: 'Could not load the dashboard data. Press Refresh to retry.' }));
+      if (!lastData) {
+        $('banner').className = 'banner bad';
+        $('bmain').textContent = 'Status unavailable'; $('bsub').textContent = navigator.onLine ? 'Could not load data/dashboard.json. Retrying every 5 min.' : 'You appear to be offline.';
+        setFavicon('#e5484d'); document.title = '● Portfolio status unavailable';
+        $('products').replaceChildren(el('div', { class: 'error', role: 'alert', text: 'Could not load the dashboard data. Press Refresh to retry.' }));
+      } else { $('bsub').textContent = 'Could not refresh; showing the last saved copy.'; }
       return;
     }
     d.products = d.products || []; d.rejected = d.rejected || [];
-    const open = new Set([...document.querySelectorAll('.row[open]')].map((r) => r.dataset.slug));
-    const sorted = (items) => items.slice().sort((a, b) => LEVEL_RANK[a.ev.level] - LEVEL_RANK[b.ev.level] || STAGE_ORDER.indexOf(a.p.stage) - STAGE_ORDER.indexOf(b.p.stage));
-    const draw = (items, pending) => {
-      const rows = sorted(items);
-      renderBanner(rows, pending, d.stage_gates ? '' : '');
-      const keepOpen = new Set([...document.querySelectorAll('.row[open]')].map((r) => r.dataset.slug));
-      open.forEach((s) => keepOpen.add(s));
-      $('products').replaceChildren(...rows.map((i) => {
-        const row = buildRow(i.p, d, i.h, i.ev, keepOpen.has(i.p.slug));
-        if (!pending && prevLevel[i.p.slug] && prevLevel[i.p.slug] !== i.ev.level && i.ev.level === 'bad') row.classList.add('changed');
-        return row;
-      }));
-      if (!rows.length) $('products').replaceChildren(el('p', { class: 'empty', text: 'No products launched yet. They appear after the next registry sync.' }));
-      renderActivity(d, rows);
-    };
-    const rev = d.products.reduce((a, p) => a + ((p.metrics || {}).revenue || 0), 0);
-    const vis = d.products.reduce((a, p) => a + ((p.metrics || {}).weekly_visitors || 0), 0);
-    const byStage = {};
-    d.products.forEach((p) => { byStage[p.stage] = (byStage[p.stage] || 0) + 1; });
-    const stages = STAGE_ORDER.filter((s) => byStage[s]).map((s) => `${byStage[s]} ${s}`).join(', ') || 'none';
-    $('totals').replaceChildren(document.createTextNode('Portfolio: '), el('b', { text: `${d.products.length} products` }), ` (${stages}) · revenue `, el('b', { text: money(rev) }), ' · ', el('b', { text: num(vis) }), ' weekly visitors');
+    lastData = d;
     const age = d.generated_at ? Date.now() - new Date(d.generated_at) : 0;
     $('updated').dataset.t = Date.now();
     $('updated').dataset.reg = (d.generated_at ? 'registry ' + ago(d.generated_at) : '') + (age > 3 * DAY ? ' (stale!)' : '');
@@ -318,16 +397,17 @@ async function load(manual) {
     $('rejected').replaceChildren(...d.rejected.map((r) => el('li', {}, el('strong', { text: r.name }), r.lesson ? el('span', { text: r.lesson }) : null)));
     if (!d.rejected.length) $('rejected').append(el('li', { class: 'empty', text: 'Nothing killed yet.' }));
     $('rejn').textContent = `(${d.rejected.length})`;
-
-    draw(d.products.map((p) => ({ p, h: null, ev: evaluate(p, d, null) })), true);
+    paintSnapshot(d);
     const items = await Promise.all(d.products.map(async (p) => { const h = await checkProduct(p, d); return { p, h, ev: evaluate(p, d, h) }; }));
-    draw(items, false);
+    paint(d, items, 'live');
     items.forEach((i) => { prevLevel[i.p.slug] = i.ev.level; });
-    const stale = items.some((i) => i.h.repos.some((r) => r.stale));
-    if (stale && !items.some((i) => i.ev.issues.length)) $('bsub').textContent = 'GitHub live stats rate-limited: showing the latest snapshot.';
   } finally {
     busy = false; btn.classList.remove('spin'); btn.textContent = 'Refresh';
   }
+}
+function paintSnapshot(d) {
+  d.products = d.products || []; d.rejected = d.rejected || [];
+  paint(d, d.products.map((p) => { const h = snapshotHealth(p, d); return { p, h, ev: evaluate(p, d, h) }; }), 'pending');
 }
 function tick() {
   const u = $('updated'); if (!u.dataset.t) return;
