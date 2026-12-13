@@ -1,0 +1,44 @@
+{
+  "eu-einvoice-tool": [
+    {
+      "date": "2026-12-13",
+      "pv": 1,
+      "visits": 1,
+      "refs": {
+        "search": 0,
+        "github": 0,
+        "social": 0,
+        "other": 0,
+        "direct": 1
+      }
+    }
+  ],
+  "cra-readiness-kit": [
+    {
+      "date": "2026-12-13",
+      "pv": 0,
+      "visits": 0,
+      "refs": {
+        "search": 0,
+        "github": 0,
+        "social": 0,
+        "other": 0,
+        "direct": 0
+      }
+    }
+  ],
+  "pricing-watch": [
+    {
+      "date": "2026-12-13",
+      "pv": 1,
+      "visits": 0,
+      "refs": {
+        "search": 0,
+        "github": 0,
+        "social": 0,
+        "other": 0,
+        "direct": 0
+      }
+    }
+  ]
+}
