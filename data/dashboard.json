@@ -1,0 +1,175 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-13T15:58:53Z",
+  "stage_gates": [
+    14,
+    45,
+    90,
+    180
+  ],
+  "products": [
+    {
+      "slug": "eu-einvoice-tool",
+      "name": "EU Einvoice Tool",
+      "problem": "EU freelancers/SMBs need valid XRechnung/Factur-X e-invoices",
+      "audience": "NL/DE/EU freelancers and small businesses",
+      "stage": "live",
+      "url": "https://gerardd95.github.io/eu-einvoice-tool/",
+      "repos": [
+        "GerardD95/eu-einvoice-tool"
+      ],
+      "launched": "2026-12-13",
+      "next_review": "2027-01-10",
+      "verdict": null,
+      "metrics": {
+        "weekly_visitors": 0,
+        "search_impressions": 0,
+        "conversions": 0,
+        "revenue": 0,
+        "notes": ""
+      }
+    },
+    {
+      "slug": "cra-readiness-kit",
+      "name": "CRA Readiness Kit",
+      "problem": "Software vendors need to prepare for EU Cyber Resilience Act",
+      "audience": "Open-source maintainers and product security staff",
+      "stage": "live",
+      "url": "https://gerardd95.github.io/cra-readiness-site/",
+      "repos": [
+        "GerardD95/cra-readiness-site",
+        "GerardD95/cra-readiness-action"
+      ],
+      "launched": "2026-12-13",
+      "next_review": "2027-01-10",
+      "verdict": null,
+      "metrics": {
+        "weekly_visitors": 0,
+        "search_impressions": 0,
+        "conversions": 0,
+        "revenue": 0,
+        "notes": ""
+      }
+    },
+    {
+      "slug": "pricing-watch",
+      "name": "Pricing Watch",
+      "problem": "Developers need to track SaaS/dev-tool pricing and free-tier changes",
+      "audience": "Developers and engineering leads choosing tools",
+      "stage": "live",
+      "url": "https://gerardd95.github.io/pricing-watch/",
+      "repos": [
+        "GerardD95/pricing-watch"
+      ],
+      "launched": "2026-12-13",
+      "next_review": "2027-01-10",
+      "verdict": null,
+      "metrics": {
+        "weekly_visitors": 0,
+        "search_impressions": 0,
+        "conversions": 0,
+        "revenue": 0,
+        "notes": ""
+      }
+    }
+  ],
+  "activity": [
+    {
+      "date": "2026-12-13",
+      "product": "pricing-watch",
+      "text": "live on GitHub Pages (temporary; migrate to Cloudflare before monetization), audience review started"
+    },
+    {
+      "date": "2026-12-13",
+      "product": "pricing-watch",
+      "text": "built, Pages not yet enabled"
+    },
+    {
+      "date": "2026-12-13",
+      "product": "cra-readiness-kit",
+      "text": "built, audience review passed re-review"
+    },
+    {
+      "date": "2026-12-13",
+      "product": "eu-einvoice-tool",
+      "text": "built, KoSIT-validated, audience review round 1 in progress"
+    }
+  ],
+  "rejected": [
+    {
+      "name": "Airflow linter",
+      "lesson": "Ruff already ships it"
+    },
+    {
+      "name": "Cron monitor SaaS",
+      "lesson": "Healthchecks.io dominates"
+    },
+    {
+      "name": "Classic affiliate review site",
+      "lesson": "policy risk, low payouts"
+    },
+    {
+      "name": "Bank statement/CSV cleanup API",
+      "lesson": "privacy risk"
+    },
+    {
+      "name": "GitHub Actions sold on Marketplace",
+      "lesson": "not possible"
+    }
+  ],
+  "github": {
+    "GerardD95/cra-readiness-action": {
+      "stars": 0,
+      "open_issues": 0,
+      "pushed_at": "2026-12-13T15:46:49Z",
+      "archived": false,
+      "last_commit": "2026-12-13T15:46:44Z",
+      "last_commit_message": "Add AUDIENCE.md, dark mode, terser copy",
+      "workflow": {
+        "status": "completed",
+        "conclusion": "success",
+        "updated_at": "2026-12-13T15:47:02Z"
+      }
+    },
+    "GerardD95/cra-readiness-site": {
+      "stars": 0,
+      "open_issues": 0,
+      "pushed_at": "2026-12-13T15:51:54Z",
+      "archived": false,
+      "last_commit": "2026-12-13T15:51:51Z",
+      "last_commit_message": "Link Commission guidance from timeline and disclaimer",
+      "workflow": {
+        "status": "completed",
+        "conclusion": "success",
+        "updated_at": "2026-12-13T15:52:25Z"
+      }
+    },
+    "GerardD95/eu-einvoice-tool": {
+      "stars": 0,
+      "open_issues": 0,
+      "pushed_at": "2026-12-13T15:55:44Z",
+      "archived": false,
+      "last_commit": "2026-12-13T15:55:42Z",
+      "last_commit_message": "R2 audience fixes: NL/DE copy, ZUGFeRD-PDF waitlist, analytics lang prop",
+      "workflow": {
+        "status": "completed",
+        "conclusion": "success",
+        "updated_at": "2026-12-13T15:56:05Z"
+      }
+    },
+    "GerardD95/pricing-watch": {
+      "stars": 0,
+      "open_issues": 0,
+      "pushed_at": "2026-12-13T15:48:57Z",
+      "archived": false,
+      "last_commit": "2026-12-13T15:48:56Z",
+      "last_commit_message": "data: daily snapshot 2026-12-13",
+      "workflow": {
+        "status": "completed",
+        "conclusion": "success",
+        "updated_at": "2026-12-13T15:49:09Z"
+      }
+    }
+  },
+  "github_refreshed_at": "2026-12-13T15:59:00Z"
+}
