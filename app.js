@@ -118,7 +118,7 @@ function ciState(h) {
   const repos = h.repos.filter((r) => !r.unavailable);
   if (!repos.length) return { s: 'idle', t: 'unavailable' };
   const runs = repos.map((r) => r.workflow).filter(Boolean);
-  const snap = repos.some((r) => r.stale) ? ' (snapshot)' : '';
+  const snap = repos.some((r) => r.stale) ? ' ' : '';
   const failing = runs.find((w) => w.status === 'completed' && w.conclusion !== 'success');
   if (failing) return { s: 'bad', t: 'failing' + snap };
   if (runs.some((w) => w.status !== 'completed')) return { s: 'warn', t: 'running' + snap };
@@ -142,7 +142,7 @@ function evaluate(p, d, h) {
   issues.sort((a, b) => (a.sev === 'bad' ? 0 : 1) - (b.sev === 'bad' ? 0 : 1));
   const verified = verifiedHealth(h);
   const level = issues.length ? issues[0].sev : verified ? 'ok' : 'idle';
-  const label = issues.length ? LABEL[issues[0].sev] : verified ? 'OK' : h.pending ? 'CHECKING' : 'UNVERIFIED';
+  const label = issues.length ? LABEL[issues[0].sev] : verified ? 'OK' : '';
   let calm = null, reason = null;
   if (issues.length) reason = issues.map((i) => i.text).join(' · ');
   else {
@@ -215,19 +215,19 @@ function buildRow(p, d, h, ev, ctx) {
   if (safeUrl(p.url)) links.append(el('a', { href: p.url, target: '_blank', rel: 'noopener', text: 'site ↗' }));
   (p.repos || []).forEach((r) => links.append(el('a', { href: 'https://github.com/' + r, target: '_blank', rel: 'noopener', text: ((p.repos || []).length === 1 ? 'repo' : (repoLabel(r, p).slice(6) === 'site' ? 'repo' : repoLabel(r, p).slice(6))) + ' ↗' })));
   const pn = el('div', { class: 'pn' },
-    el('div', {}, el('span', { class: 'name', text: p.name }), el('span', { class: 'lbl', text: ev.label })),
-    el('div', { class: 'sub' }, el('span', { text: p.stage }), links));
+    el('div', {}, el('span', { class: 'name', text: p.name }), ev.label ? el('span', { class: 'lbl', text: ev.label }) : null),
+    el('div', { class: 'sub' }, el('span', { text: p.stage }), links),
+    p.next_action ? el('div', { class: 'next', text: 'Next: ' + p.next_action }) : null);
 
   const rs = el('div', { class: 'reasoncell' });
-  if (!(ctx.collapseCalm && ev.calm)) rs.append(el('div', { class: 'reason', text: ev.reason }));
+  rs.append(el('div', { class: 'reason', text: (ctx.collapseCalm && ev.calm && ev.g && ev.g.next) ? `Day ${ev.g.days}/${ev.g.next}` : ev.reason }));
   if (ev.g && ev.g.next) {
     const pb = el('div', { class: 'pbar', 'aria-hidden': 'true' }, el('div', {}));
+    pb.append(el('span', { class: 'tick' }));
     pb.firstChild.style.width = Math.min(100, (ev.g.days / ev.g.next) * 100) + '%';
     pb.title = `Day ${ev.g.days} of ${ev.g.next}`;
     rs.append(pb);
   }
-  const action = p.next_action;
-  if (action) rs.append(el('div', { class: 'next', text: 'Next: ' + action }));
 
   const sum = el('summary', {}, pn, rs,
     cell(ev.site.s, 'Site', ev.site.t),
@@ -329,8 +329,9 @@ function renderActivity(d, items) {
   const seen = new Set(), latest = [], rest = [];
   entries.forEach((e) => { if (!names[e.slug]) return; (seen.has(e.slug) ? rest : latest).push(e); seen.add(e.slug); });
   const varied = new Set(latest.map((e) => e.kind)).size > 1;
-  const li = (e, tag) => el('li', {}, el('b', { text: names[e.slug] }),
-    el('span', { class: 'ev' }, tag ? el('span', { class: 'kind', text: e.kind }) : null, e.text), el('span', { class: 't', title: ago(e.ts), text: absTime(e.ts) }));
+  const li = (e, tag) => withToggle(el('li', { class: 'fe', title: 'Click to expand' }, el('b', { text: names[e.slug] }),
+    el('span', { class: 'ev' }, tag ? el('span', { class: 'kind', text: e.kind }) : null, e.text), el('span', { class: 't', title: ago(e.ts), text: absTime(e.ts) })));
+  function withToggle(n) { n.addEventListener('click', () => n.classList.toggle('open')); return n; }
   const ul = $('activity');
   ul.replaceChildren(...latest.map((e) => li(e, varied)));
   if (!latest.length) ul.append(el('li', { class: 'empty', text: 'Nothing yet. Decisions and commits will show up here.' }));
