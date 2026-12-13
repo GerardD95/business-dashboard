@@ -154,6 +154,19 @@
     }
   ],
   "github": {
+    "GerardD95/business-dashboard": {
+      "stars": 0,
+      "open_issues": 0,
+      "pushed_at": "2026-12-13T16:12:47Z",
+      "archived": false,
+      "last_commit": "2026-12-13T16:12:42Z",
+      "last_commit_message": "Sync dashboard data from registry",
+      "workflow": {
+        "status": "in_progress",
+        "conclusion": null,
+        "updated_at": "2026-12-13T16:15:07Z"
+      }
+    },
     "GerardD95/cra-readiness-action": {
       "stars": 0,
       "open_issues": 0,
@@ -170,42 +183,42 @@
     "GerardD95/cra-readiness-site": {
       "stars": 0,
       "open_issues": 0,
-      "pushed_at": "2026-12-13T15:51:54Z",
+      "pushed_at": "2026-12-13T16:12:34Z",
       "archived": false,
-      "last_commit": "2026-12-13T15:51:51Z",
-      "last_commit_message": "Link Commission guidance from timeline and disclaimer",
+      "last_commit": "2026-12-13T16:12:32Z",
+      "last_commit_message": "Visual identity: dark-first security tooling, timeline hero, section navigator, keyboard answering, severity, badge",
       "workflow": {
         "status": "completed",
         "conclusion": "success",
-        "updated_at": "2026-12-13T15:52:25Z"
+        "updated_at": "2026-12-13T16:13:01Z"
       }
     },
     "GerardD95/eu-einvoice-tool": {
       "stars": 0,
       "open_issues": 0,
-      "pushed_at": "2026-12-13T15:55:44Z",
+      "pushed_at": "2026-12-13T16:14:15Z",
       "archived": false,
-      "last_commit": "2026-12-13T15:55:42Z",
-      "last_commit_message": "R2 audience fixes: NL/DE copy, ZUGFeRD-PDF waitlist, analytics lang prop",
+      "last_commit": "2026-12-13T16:14:13Z",
+      "last_commit_message": "Copy self-hosted fonts into dist",
       "workflow": {
         "status": "completed",
         "conclusion": "success",
-        "updated_at": "2026-12-13T15:56:05Z"
+        "updated_at": "2026-12-13T16:14:48Z"
       }
     },
     "GerardD95/pricing-watch": {
       "stars": 0,
       "open_issues": 0,
-      "pushed_at": "2026-12-13T16:00:08Z",
+      "pushed_at": "2026-12-13T16:15:06Z",
       "archived": false,
-      "last_commit": "2026-12-13T16:00:06Z",
-      "last_commit_message": "Drop old-format state for CI rebaseline",
+      "last_commit": "2026-12-13T16:15:06Z",
+      "last_commit_message": "data: daily snapshot 2026-12-13",
       "workflow": {
         "status": "in_progress",
         "conclusion": null,
-        "updated_at": "2026-12-13T16:00:17Z"
+        "updated_at": "2026-12-13T16:13:52Z"
       }
     }
   },
-  "github_refreshed_at": "2026-12-13T16:00:26Z"
+  "github_refreshed_at": "2026-12-13T16:15:14Z"
 }
