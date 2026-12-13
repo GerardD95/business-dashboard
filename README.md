@@ -13,6 +13,8 @@ Static vanilla JS (`index.html`, `app.js`, `style.css`). It loads `data/dashboar
 
 5. **Visit counters (automatic, no login):** each site loads a tiny `count.js` that sends anonymous, cookie-free increments (`<slug>-pv`, `<slug>-visits`, `<slug>-ref-<search|github|social|other|direct>`) to the free public counter `abacus.jasoncameron.dev` (namespace in `scripts/collect-metrics.sh`). `.github/workflows/metrics.yml` runs `scripts/collect-metrics.sh` daily: it appends a cumulative snapshot to `data/metrics-history.json` and sets `metrics.weekly_visitors`, `metrics.history`, `total_visits`, `total_pageviews`, `referrers` and a `Counter:` note per live product (a note not starting with `Counter:` is never overwritten). Sync keeps all of it by slug. Counts include owner and some bot visits; search impressions still need Search Console (`metrics.search_impressions` is set manually). Counter keys are publicly writable, so treat numbers as indicative.
 
+6. **Weekly baseline (coordinator):** run `scripts/collect-metrics.sh && scripts/record-baseline.sh` to write `metrics/YYYY-MM-DD.md` into the private registry. `templates/` holds the site kit (counter + IndexNow) every new product must include.
+
 Never commit secrets or private registry details (source, next-step plans, internal notes) here; the repo is public.
 
 ## Schema of `data/dashboard.json`

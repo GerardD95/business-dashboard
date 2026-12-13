@@ -58,22 +58,22 @@
       "verdict": null,
       "next_action": null,
       "metrics": {
-        "weekly_visitors": 0,
+        "weekly_visitors": 2,
         "search_impressions": 0,
         "conversions": 0,
         "revenue": 0,
-        "notes": "Counter: 0 visits / 0 page views since 2026-12-13; referrers search 0, github 0, social 0, other 0, direct 0. Includes owner/bot visits; no search data without Search Console.",
+        "notes": "Counter: 2 visits / 2 page views since 2026-12-13; referrers search 0, github 0, social 0, other 0, direct 2. Includes owner/bot visits; no search data without Search Console.",
         "history": [
-          0
+          2
         ],
-        "total_visits": 0,
-        "total_pageviews": 0,
+        "total_visits": 2,
+        "total_pageviews": 2,
         "referrers": {
           "search": 0,
           "github": 0,
           "social": 0,
           "other": 0,
-          "direct": 0
+          "direct": 2
         }
       }
     },
@@ -152,7 +152,19 @@
         "search_impressions": 0,
         "conversions": 0,
         "revenue": 0,
-        "notes": ""
+        "notes": "Counter: 0 visits / 0 page views since 2026-12-13; referrers search 0, github 0, social 0, other 0, direct 0. Includes owner/bot visits; no search data without Search Console.",
+        "history": [
+          0
+        ],
+        "total_visits": 0,
+        "total_pageviews": 0,
+        "referrers": {
+          "search": 0,
+          "github": 0,
+          "social": 0,
+          "other": 0,
+          "direct": 0
+        }
       }
     },
     {

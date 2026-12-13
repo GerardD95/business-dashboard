@@ -16,7 +16,21 @@
   "cra-readiness-kit": [
     {
       "date": "2026-12-13",
-      "pv": 0,
+      "pv": 2,
+      "visits": 2,
+      "refs": {
+        "search": 0,
+        "github": 0,
+        "social": 0,
+        "other": 0,
+        "direct": 2
+      }
+    }
+  ],
+  "pricing-watch": [
+    {
+      "date": "2026-12-13",
+      "pv": 1,
       "visits": 0,
       "refs": {
         "search": 0,
@@ -27,10 +41,10 @@
       }
     }
   ],
-  "pricing-watch": [
+  "zzp-calculators": [
     {
       "date": "2026-12-13",
-      "pv": 1,
+      "pv": 0,
       "visits": 0,
       "refs": {
         "search": 0,
