@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-13T16:22:55Z",
+  "generated_at": "2026-12-13T16:27:07Z",
   "stage_gates": [
     14,
     45,
@@ -102,37 +102,37 @@
     {
       "date": "2026-12-13",
       "product": "business-dashboard",
-      "text": "live (infrastructure, not a revenue product)"
+      "text": "Live: portfolio status page (not a revenue product)"
     },
     {
       "date": "2026-12-13",
       "product": "pricing-watch",
-      "text": "data-quality fixes (12 curated tools, CI junk-label gate); redesigned as diff-native ticker (favicons, keyboard nav, side-by-side compare), awaiting audience re-review"
+      "text": "Redesign live; 12 tools verified by hand"
     },
     {
       "date": "2026-12-13",
       "product": "pricing-watch",
-      "text": "live on GitHub Pages (temporary; migrate to Cloudflare before monetization)"
+      "text": "Launched: SaaS pricing change tracker (temporary free hosting)"
     },
     {
       "date": "2026-12-13",
       "product": "cra-readiness-kit",
-      "text": "redesigned with dark-first security-tooling identity after audience review"
+      "text": "Redesigned with a security-tool look"
     },
     {
       "date": "2026-12-13",
       "product": "cra-readiness-kit",
-      "text": "built, audience review passed re-review"
+      "text": "Launched: EU CRA readiness checklist"
     },
     {
       "date": "2026-12-13",
       "product": "eu-einvoice-tool",
-      "text": "DE/NL/EN localization, audience reviews R1+R2 applied; visual redesign in progress"
+      "text": "Redesigned, now in German, Dutch and English"
     },
     {
       "date": "2026-12-13",
       "product": "eu-einvoice-tool",
-      "text": "built, KoSIT-validated, audience review round 1 in progress"
+      "text": "Launched: free invoice converter, validated against the official rules"
     }
   ],
   "rejected": [
