@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-13T16:12:42Z",
+  "generated_at": "2026-12-13T16:15:54Z",
   "stage_gates": [
     14,
     45,
@@ -103,12 +103,12 @@
     {
       "date": "2026-12-13",
       "product": "pricing-watch",
-      "text": "live on GitHub Pages (temporary; migrate to Cloudflare before monetization), audience review started"
+      "text": "data-quality fixes (12 curated tools, CI junk-label gate); redesigned as diff-native ticker (favicons, keyboard nav, side-by-side compare), awaiting audience re-review"
     },
     {
       "date": "2026-12-13",
       "product": "pricing-watch",
-      "text": "built, Pages not yet enabled"
+      "text": "live on GitHub Pages (temporary; migrate to Cloudflare before monetization)"
     },
     {
       "date": "2026-12-13",
