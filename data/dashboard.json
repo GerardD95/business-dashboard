@@ -160,16 +160,16 @@
     "GerardD95/pricing-watch": {
       "stars": 0,
       "open_issues": 0,
-      "pushed_at": "2026-12-13T15:48:57Z",
+      "pushed_at": "2026-12-13T16:00:08Z",
       "archived": false,
-      "last_commit": "2026-12-13T15:48:56Z",
-      "last_commit_message": "data: daily snapshot 2026-12-13",
+      "last_commit": "2026-12-13T16:00:06Z",
+      "last_commit_message": "Drop old-format state for CI rebaseline",
       "workflow": {
-        "status": "completed",
-        "conclusion": "success",
-        "updated_at": "2026-12-13T15:49:09Z"
+        "status": "in_progress",
+        "conclusion": null,
+        "updated_at": "2026-12-13T16:00:17Z"
       }
     }
   },
-  "github_refreshed_at": "2026-12-13T15:59:00Z"
+  "github_refreshed_at": "2026-12-13T16:00:26Z"
 }
