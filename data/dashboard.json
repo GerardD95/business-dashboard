@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-13T16:14:48Z",
+  "generated_at": "2026-12-13T16:15:56Z",
   "stage_gates": [
     14,
     45,
@@ -157,14 +157,14 @@
     "GerardD95/business-dashboard": {
       "stars": 0,
       "open_issues": 0,
-      "pushed_at": "2026-12-13T16:12:47Z",
+      "pushed_at": "2026-12-13T16:15:58Z",
       "archived": false,
-      "last_commit": "2026-12-13T16:12:42Z",
+      "last_commit": "2026-12-13T16:15:54Z",
       "last_commit_message": "Sync dashboard data from registry",
       "workflow": {
-        "status": "completed",
-        "conclusion": "success",
-        "updated_at": "2026-12-13T16:13:28Z"
+        "status": "queued",
+        "conclusion": null,
+        "updated_at": "2026-12-13T16:15:59Z"
       }
     },
     "GerardD95/cra-readiness-action": {
@@ -209,16 +209,16 @@
     "GerardD95/pricing-watch": {
       "stars": 0,
       "open_issues": 0,
-      "pushed_at": "2026-12-13T16:13:40Z",
+      "pushed_at": "2026-12-13T16:15:06Z",
       "archived": false,
-      "last_commit": "2026-12-13T16:13:35Z",
-      "last_commit_message": "Diff-native ticker UI: favicons, keyboard nav, side-by-side compare, recently verified, JSON-LD; add Railway/Linear curated",
+      "last_commit": "2026-12-13T16:15:06Z",
+      "last_commit_message": "data: daily snapshot 2026-12-13",
       "workflow": {
-        "status": "in_progress",
-        "conclusion": null,
-        "updated_at": "2026-12-13T16:13:52Z"
+        "status": "completed",
+        "conclusion": "success",
+        "updated_at": "2026-12-13T16:15:19Z"
       }
     }
   },
-  "github_refreshed_at": "2026-12-13T16:14:59Z"
+  "github_refreshed_at": "2026-12-13T16:16:07Z"
 }
