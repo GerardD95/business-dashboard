@@ -11,13 +11,14 @@
 **Not for:** customers, investors or search engines. The page is internal, non-commercial and marked `noindex`. It shows only names, URLs, stages, metrics and lessons; never private registry details.
 
 ## Design direction
-**Concept: a status cockpit, not a report.** The owner's only questions are "is anything broken?" and "does anything need a decision?", so the page answers them before anything else and stays quiet when everything is fine.
+**Concept: a compact owner's cockpit you can scan in 10 seconds and restyle by mood.** (Redesigned 15 Dec 2026 after owner feedback.)
 
-- **First fixation (sticky banner):** a single computed sentence with a status dot, "All healthy · nothing needs you" or "1 of 3 needs attention: Pricing Watch: Day 14 gate in 3 d". It also sets the tab title and favicon ("● 1 issue", "✓ Portfolio"), so a pinned tab is glanceable.
-- **Colour as data:** everything is greyscale except status (green / amber / red). If a colour is on screen, it means something. No decorative palette, no gradients.
-- **Scan pattern:** one row per product, sorted by urgency (down, CI failing, gate due, then healthy). Each row reads left to right: status bar, name, computed reason, site, CI, last commit, visitors, revenue. Detail (problem, audience, gate bar with its decision rule, metrics, links) is folded away until asked for.
-- **Honest numbers:** zeros are greyed and flagged "Analytics not connected" because a zero without instrumentation is missing data, not failure. Sparklines appear when `metrics.history` exists.
-- **Decision rules visible:** the gate bar shows day 14/45/90/180 and the pass/fail rule for the next gate, so the owner can decide without opening the README.
-- **Trust:** every check has an 8 s timeout, rate-limited GitHub calls fall back to the last snapshot ("as of 12 min ago") instead of blank placeholders, errors and empty states say what to do next, and the page auto-refreshes every 5 min with a manual Refresh button.
-- **Type and motion:** one system sans, tabular numerals, three sizes; motion is limited to loading pulses and a one-time flash when a row turns red, and respects reduced-motion.
-- **Low-value content demoted:** activity shows the latest entry per product (history on demand); killed and rejected ideas are collapsed.
+- **Status line (sticky):** one computed sentence with a status dot ("All 7 healthy · 3 tasks for you"); it also sets the tab title and favicon.
+- **Totals strip:** revenue, visitors last 7 days (with a portfolio bar chart), share of visits from search, next verdict date.
+- **For you:** open owner tasks, title and reason on two lines, never truncated; done tasks folded away.
+- **Products:** one compact row per product, expandable. Row = health dot (site + CI + last commit folded into one), name and one-line problem (replaced by the issue when something is wrong), stage-gate track with verdict date, daily visits (search highlighted), 7-day visitors, search share, revenue. Sorted: problems first, then revenue, then traffic. Expanded: product facts and next step, traffic detail with sources, gate rule and dates, health detail, the product's own history.
+- **Log:** one line per decision or commit, new-since-last-visit marked; killed and rejected ideas collapsed.
+- **Honest data:** charts show only days the counter has reported ("2 days of data so far"); zeros are greyed with a reason.
+- **Owner preferences:** compact rows (no big cards), body text 16px, system font in Standard, colour only where it means something, nothing that needs zooming.
+- **Themes (header "Theme" menu, saved per browser, optional "different every day"):** Standard (system light/dark), Pink Paper (after the FT), Broadsheet (B&W newspaper), Terminal (after the Bloomberg terminal), Midnight (after Linear). Each theme changes type, figures, charts and structure, not only colour; text contrast stays at or above 4.5:1. Theme CSS lives at the end of style.css; add new themes there and in theme.js.
+- **Assets are cache-busted** (`?v=N` in index.html); bump N on every change to style.css, theme.js or app.js.

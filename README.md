@@ -3,7 +3,7 @@
 Live status page for the Business Models Portfolio (internal, non-commercial, `noindex`).
 Live: https://gerardd95.github.io/business-dashboard/
 
-Static vanilla JS (`index.html`, `app.js`, `style.css`). It loads `data/dashboard.json` and, in the browser, live-checks each site's HTTP status and reads repo stats (stars, issues, last commit, latest workflow run) from the public GitHub API (cached 10 min; falls back to the `github` block in the JSON when rate-limited).
+Static vanilla JS (`index.html`, `app.js`, `style.css`, `theme.js` for the theme menu). It loads `data/dashboard.json` and, in the browser, live-checks each site's HTTP status and reads repo stats (stars, issues, last commit, latest workflow run) from the public GitHub API (cached 10 min; falls back to the `github` block in the JSON when rate-limited).
 
 ## Data flow
 1. **Registry sync (coordinator, daily):** `scripts/sync-from-registry.sh --push` reads the PRIVATE `GerardD95/business-portfolio-registry` `registry.json` through `gh` auth, strips it to the sanitized shape, writes `data/dashboard.json`, and with `--push` commits and pushes. Existing `metrics` and `verdict` values per product (matched by `slug`) and the `github` block are preserved. Requires `gh` and `jq`.

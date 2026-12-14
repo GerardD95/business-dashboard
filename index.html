@@ -5,40 +5,65 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="color-scheme" content="light dark">
-<title>Portfolio status</title>
-<link rel="icon" id="favicon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='%238b949e'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css">
+<title>Portfolio</title>
+<link rel="icon" id="favicon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='9' fill='%239a9a94'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css?v=9">
+<script src="theme.js?v=9"></script>
 </head>
 <body>
 <a class="skip" href="#products">Skip to products</a>
-<div id="banner" class="banner load" role="status" aria-live="polite">
-  <div class="inner">
-    <span class="dot" aria-hidden="true"></span>
-    <div class="msg"><div class="wm">PORTFOLIO · STATUS</div><strong id="bmain">Checking…</strong><span id="bsub"></span></div>
-    <div class="right"><span id="updated" class="upd"></span><button id="refresh" type="button">Refresh</button></div>
+<header class="top">
+  <div class="wrap top-in">
+    <div class="state">
+      <span id="sdot" class="sdot" aria-hidden="true"></span>
+      <div>
+        <h1 id="smain">Checking…</h1>
+        <p id="ssub" class="ssub"></p>
+      </div>
+    </div>
+    <div class="top-r">
+      <span id="updated" class="upd"></span>
+      <details class="themes" id="themes">
+        <summary class="tsum" aria-label="Change theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.4-.5-.8-.5-1.3 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7.5" r="1"/><circle cx="15" cy="7.5" r="1"/></svg><span class="tlbl">Theme</span></summary>
+        <div class="tmenu" id="tmenu" role="menu"></div>
+      </details>
+      <button id="refresh" type="button" class="btn-ghost">Refresh</button>
+    </div>
   </div>
-</div>
-<main>
-  <div id="totals" class="totals"></div>
-  <section aria-labelledby="task-h" class="taskwrap">
-    <h2 id="task-h">Your tasks <span id="taskn" class="badge" hidden></span></h2>
+</header>
+
+<main class="wrap">
+  <section class="kpis" id="kpis" aria-label="Portfolio totals"></section>
+
+  <section id="tasks-wrap" class="tasks-wrap" aria-labelledby="tasks-h">
+    <h2 id="tasks-h" class="sh">For you <span id="taskn" class="count"></span></h2>
     <ul id="tasks" class="tasks"></ul>
   </section>
+
   <section aria-labelledby="prod-h">
-    <h2 id="prod-h">Products</h2>
-    <div id="products" class="list"><div class="row ghost"></div><div class="row ghost"></div><div class="row ghost"></div></div>
+    <div class="sh-row">
+      <h2 id="prod-h" class="sh">Products <span id="prodn" class="count"></span></h2>
+      <span class="legend"><i class="lg s"></i>search <i class="lg o"></i>other visits</span>
+    </div>
+    <div class="table" id="products" role="list">
+      <div class="row ghost"></div><div class="row ghost"></div><div class="row ghost"></div>
+    </div>
   </section>
-  <section aria-labelledby="act-h">
-    <h2 id="act-h">Latest per product</h2>
-    <ul id="activity" class="feed"></ul>
+
+  <section aria-labelledby="log-h">
+    <h2 id="log-h" class="sh">Log <span id="logn" class="count"></span></h2>
+    <ol id="log" class="log"></ol>
   </section>
-  <details class="killed" id="killed-wrap">
-    <summary><h2 id="rej-h">Killed &amp; rejected <span id="rejn"></span></h2></summary>
+
+  <details class="killed">
+    <summary><h2 class="sh">Killed &amp; rejected <span id="rejn" class="count"></span></h2></summary>
     <ul id="rejected" class="rejected"></ul>
   </details>
 </main>
-<footer>Internal status page · non-commercial · not indexed. Site and repo health are checked live in your browser every 5 min.</footer>
+<footer class="wrap foot">
+  <span>Internal · not indexed · sites and repos checked live in your browser every 5 min</span>
+</footer>
 <noscript><p class="fatal">This dashboard needs JavaScript.</p></noscript>
-<script src="app.js"></script>
+<script src="app.js?v=9"></script>
 </body>
 </html>
