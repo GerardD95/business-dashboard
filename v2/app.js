@@ -132,20 +132,29 @@ function dailySeries(snaps) {
   return out;
 }
 function lastDays(n) { const t = new Date(); return Array.from({ length: n }, (_, i) => ymd(new Date(t.getTime() - (n - 1 - i) * DAY))); }
+function histDays(series, span = SPAN) {
+  // only the days the counter has actually reported, within the window
+  const all = lastDays(span);
+  const i = all.findIndex((d) => series[d]);
+  return i < 0 ? [] : all.slice(i);
+}
 function bars(series, opts = {}) {
-  const days = lastDays(opts.days || SPAN);
+  const span = opts.days || SPAN;
+  const days = histDays(series, span);
   const w = opts.w || 84, h = opts.h || 18, gap = opts.gap ?? 1.5;
-  const vals = days.map((d) => series[d] || null);
-  const max = Math.max(1, ...vals.map((v) => (v ? v.visits : 0)));
-  const bw = (w - gap * (days.length - 1)) / days.length;
+  if (!days.length) return el('span', { class: 'nodata', text: opts.empty || 'no data yet' });
+  // fixed slot width so a short history draws a few honest bars on the right, not a row of empty dashes
+  const slot = (w + gap) / span, bw = slot - gap;
+  const vals = days.map((d) => series[d] || { visits: 0, refs: {} });
+  const max = Math.max(1, ...vals.map((v) => v.visits));
   const s = svg('svg', { class: 'bars' + (opts.cls ? ' ' + opts.cls : ''), viewBox: `0 0 ${w} ${h}`, width: w, height: h, role: 'img',
-    'aria-label': `Visits per day, last ${days.length} days: ` + vals.map((v) => (v ? v.visits : 0)).join(', ') });
+    'aria-label': `Visits per day, last ${days.length} day${days.length === 1 ? '' : 's'}: ` + vals.map((v) => v.visits).join(', ') });
   vals.forEach((v, i) => {
-    const x = i * (bw + gap);
-    if (!v || !v.visits) { s.append(svg('rect', { x, y: h - 1, width: bw, height: 1, class: v ? 'b0' : 'bn' })); return; }
-    const total = (v.visits / max) * (h - 1);
-    const sum = SOURCES.reduce((a, k) => a + v.refs[k], 0) || v.visits;
-    const sh = Math.min(total, (v.refs.search / sum) * total);
+    const x = w - (days.length - i) * slot + gap;
+    if (!v.visits) { s.append(svg('rect', { x, y: h - 1.5, width: bw, height: 1.5, class: 'b0' })); return; }
+    const total = Math.max(2, (v.visits / max) * (h - 1));
+    const sum = SOURCES.reduce((a, k) => a + (v.refs[k] || 0), 0) || v.visits;
+    const sh = Math.min(total, ((v.refs.search || 0) / sum) * total);
     if (total - sh > 0) s.append(svg('rect', { x, y: h - total, width: bw, height: total - sh, class: 'bo' }));
     if (sh > 0) s.append(svg('rect', { x, y: h - sh, width: bw, height: sh, class: 'bs' }));
   });
@@ -263,8 +272,8 @@ function detail(p, h, ev, series) {
     el('div', { class: 'tr-top' },
       el('div', {}, el('div', { class: 'big num' + ((m.weekly_visitors || 0) ? '' : ' zero'), text: num(m.weekly_visitors) }), el('div', { class: 'muted sm', text: 'visitors, 7 days' })),
       el('div', {}, el('div', { class: 'big num' + (m.total_visits ? '' : ' zero'), text: num(m.total_visits) }), el('div', { class: 'muted sm', text: `visits since launch · ${num(m.total_pageviews)} views` }))),
-    bars(series, { w: 260, h: 44, gap: 3, cls: 'lg' }),
-    el('div', { class: 'axis muted sm' }, el('span', { text: fmtDate(new Date(Date.now() - (SPAN - 1) * DAY)) }), el('span', { text: 'today' })),
+    bars(series, { w: 260, h: 44, gap: 3, cls: 'lg', empty: 'The counter has not reported any days yet.' }),
+    (() => { const dd = histDays(series); return !dd.length ? null : dd.length < SPAN ? el('div', { class: 'axis short' }, el('span', { text: `${plural(dd.length, 'day')} of data so far, since ${fmtDate(toDate(dd[0]))}` })) : el('div', { class: 'axis' }, el('span', { text: fmtDate(toDate(dd[0])) }), el('span', { text: 'today' })); })(),
     tot ? srcList : el('p', { class: 'muted sm', text: m.total_visits == null ? 'Counter not reporting yet for this product.' : 'No visits counted yet.' }),
     el('dl', {}, kv('Search impressions', num(m.search_impressions), m.search_impressions ? '' : 'mut'), kv('Interest signals', num(m.conversions), m.conversions ? '' : 'mut'), kv('Revenue', money(m.revenue), m.revenue ? '' : 'mut')),
     el('p', { class: 'muted xs', text: 'Counter includes your own and bot visits. Search impressions need Search Console data.' }));
