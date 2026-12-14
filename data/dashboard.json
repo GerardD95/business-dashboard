@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-14T22:03:40Z",
+  "generated_at": "2026-12-14T22:13:39Z",
   "stage_gates": [
     14,
     45,
@@ -109,28 +109,6 @@
           "other": 0,
           "direct": 2
         }
-      }
-    },
-    {
-      "slug": "business-dashboard",
-      "name": "Business Dashboard",
-      "problem": "Internal status page for the portfolio",
-      "audience": "Owner",
-      "stage": "live",
-      "url": "https://gerardd95.github.io/business-dashboard/",
-      "repos": [
-        "GerardD95/business-dashboard"
-      ],
-      "launched": "2026-12-13",
-      "next_review": null,
-      "verdict": null,
-      "next_action": null,
-      "metrics": {
-        "weekly_visitors": 0,
-        "search_impressions": 0,
-        "conversions": 0,
-        "revenue": 0,
-        "notes": ""
       }
     },
     {
