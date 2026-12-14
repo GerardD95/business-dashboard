@@ -39,14 +39,14 @@
   const h = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   function preview(t) {
     const p = t.p, box = h('span', 'tprev');
-    box.style.background = p.glow ? `radial-gradient(120px 70px at 90% 0%, rgba(110,90,255,.45), transparent 70%), ${p.bg}` : p.band ? `linear-gradient(${p.band} 0 26px, #eceff3 26px)` : p.bg;
+    box.style.background = p.glow ? `radial-gradient(120px 70px at 90% 0%, rgba(110,90,255,.45), transparent 70%), ${p.bg}` : p.band ? `linear-gradient(${p.band} 0 36px, #eceff3 36px)` : p.bg;
     box.style.fontFamily = p.font;
     const name = h('span', 'pn', p.mono ? '> ' + t.name.toLowerCase() : t.name);
     name.style.color = p.band ? '#fff' : p.ink;
     if (p.rule) { name.style.borderBottom = '2px solid ' + p.ink; name.style.paddingBottom = '3px'; name.style.fontWeight = '700'; }
     const l1 = h('span', 'pl'), l2 = h('span', 'pl');
     [l1, l2].forEach((l) => { l.style.background = p.band ? p.ink : p.ink; });
-    if (p.band) l1.style.marginTop = '14px';
+    if (p.band) l1.style.marginTop = "18px";
     const bars = h('span', 'pb');
     [10, 16, 12, 24, 30].forEach((ht, i) => { const b = h('i'); b.style.height = ht + 'px'; b.style.background = i > 2 ? p.acc : p.ink; b.style.opacity = i > 2 ? '1' : '.3'; if (p.mono) b.style.borderRadius = '0'; bars.append(b); });
     const dot = h('span', 'pd'); dot.style.background = p.dot; if (p.mono) dot.style.borderRadius = '0';
