@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-14T22:45:13Z",
+  "generated_at": "2026-12-14T23:05:56Z",
   "stage_gates": [
     14,
     45,
@@ -225,6 +225,16 @@
     }
   ],
   "activity": [
+    {
+      "date": "2026-12-15",
+      "product": "seller-fee-calculators",
+      "text": "Gumroad fee calculation corrected after review; paid spreadsheet passed review after fixes"
+    },
+    {
+      "date": "2026-12-15",
+      "product": "hiring-signals",
+      "text": "Paid version on hold: delivery must be automatic, coverage larger and weekly changes visible before charging"
+    },
     {
       "date": "2026-12-14",
       "product": "seller-fee-calculators",
