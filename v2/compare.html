@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light dark">
+<title>Compare: current vs new dashboard</title>
+<style>
+:root{--bg:#E4E8E6;--panel:#fff;--ink:#172126;--mut:#59666B;--line:#C9D1CF;
+  --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#0B1012;--panel:#172024;--ink:#E3E9E7;--mut:#95A3A6;--line:#2A363C}}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.4 var(--sans);display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--panel)}
+h1{font-size:1rem;margin:0;font-weight:700}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.seg button{font:600 .82rem var(--sans);background:transparent;color:var(--ink);border:0;padding:7px 14px;cursor:pointer;min-height:34px}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--panel)}
+.seg button:focus-visible{outline:2px solid var(--ink);outline-offset:-4px;border-radius:999px}
+header p{margin:0 0 0 auto;color:var(--mut);font-size:.82rem}
+header a{color:inherit}
+.panes{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px;min-height:0}
+.pane{display:flex;flex-direction:column;min-width:0;min-height:0}
+.pane h2{font-size:.86rem;margin:0 0 6px;font-weight:700;display:flex;justify-content:space-between}
+.pane h2 a{font-weight:500;color:var(--mut)}
+.frame{flex:1;display:flex;justify-content:center;min-height:0;overflow:auto}
+iframe{border:1px solid var(--line);border-radius:6px;background:var(--panel);width:100%;height:100%;min-height:600px}
+body.phone iframe{width:390px;max-width:100%;height:844px;flex:none;border-radius:22px;border-width:6px;border-color:var(--ink)}
+@media (max-width:860px){
+  .panes{grid-template-columns:1fr}
+  iframe{height:80vh}
+  header p{margin:0}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Current vs new dashboard</h1>
+  <div class="seg" role="group" aria-label="Frame width">
+    <button type="button" data-w="desktop" aria-pressed="true">Desktop width</button>
+    <button type="button" data-w="phone" aria-pressed="false">Phone (390 px)</button>
+  </div>
+  <p>Both read the same data file. <a href="./">Open new only</a></p>
+</header>
+<div class="panes">
+  <section class="pane"><h2>Current <a href="../" target="_blank" rel="noopener">open ↗</a></h2><div class="frame"><iframe src="../index.html" title="Current dashboard"></iframe></div></section>
+  <section class="pane"><h2>New <a href="./" target="_blank" rel="noopener">open ↗</a></h2><div class="frame"><iframe src="./index.html" title="New dashboard"></iframe></div></section>
+</div>
+<script>
+(() => {
+  const btns = document.querySelectorAll('.seg button');
+  const set = (w) => {
+    document.body.classList.toggle('phone', w === 'phone');
+    btns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.w === w)));
+    try { history.replaceState(null, '', w === 'phone' ? '#phone' : '#'); } catch (_) {}
+  };
+  btns.forEach((b) => b.addEventListener('click', () => set(b.dataset.w)));
+  set(location.hash === '#phone' ? 'phone' : 'desktop');
+})();
+</script>
+</body>
+</html>

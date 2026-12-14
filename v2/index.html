@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F2F4F3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101618" media="(prefers-color-scheme: dark)">
+<title>Portfolio status</title>
+<link rel="icon" id="favicon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='%238A9598'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#products">Skip to products</a>
+
+<header id="banner" class="top load" role="status" aria-live="polite">
+  <div class="wrap top-in">
+    <span class="sig" aria-hidden="true"></span>
+    <div class="headline">
+      <h1 id="bmain">Checking your portfolio</h1>
+      <p id="bsub"></p>
+    </div>
+    <div class="meta">
+      <span id="updated" class="upd"></span>
+      <button id="refresh" type="button">Refresh</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="you" class="you" aria-labelledby="task-h">
+    <div class="you-head">
+      <h2 id="task-h">Waiting for you</h2>
+      <span id="taskn" class="count" hidden></span>
+    </div>
+    <ul id="tasks" class="tasks"></ul>
+    <div id="tasks-done"></div>
+  </section>
+
+  <section class="pulse" aria-labelledby="pulse-h">
+    <h2 id="pulse-h" class="sr">Traffic and revenue</h2>
+    <dl id="figures" class="figures"></dl>
+    <div id="totals" class="totals"></div>
+  </section>
+
+  <section aria-labelledby="prod-h" class="prod">
+    <div class="sec-head">
+      <h2 id="prod-h">Products</h2>
+      <p class="legend">Each line runs from launch to the day 180 verdict. The marker is today.</p>
+    </div>
+    <div id="products" class="lines"><div class="line ghost"></div><div class="line ghost"></div><div class="line ghost"></div></div>
+  </section>
+
+  <section aria-labelledby="act-h" class="changes">
+    <div class="sec-head">
+      <h2 id="act-h">What changed</h2>
+      <p id="since" class="legend"></p>
+    </div>
+    <ul id="activity" class="feed"></ul>
+  </section>
+
+  <details class="killed" id="killed-wrap">
+    <summary><h2 id="rej-h">Killed and rejected <span id="rejn" class="rejn"></span></h2></summary>
+    <ul id="rejected" class="rejected"></ul>
+  </details>
+</main>
+
+<footer class="wrap foot">
+  <p>Internal status page, non-commercial, not indexed. Site and repo health are checked live in your browser every 5 min.</p>
+  <p><a href="../">Current version</a> <a href="compare.html">Compare side by side</a></p>
+</footer>
+<noscript><p class="fatal">This dashboard needs JavaScript.</p></noscript>
+<script src="app.js"></script>
+</body>
+</html>
