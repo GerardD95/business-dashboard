@@ -410,7 +410,7 @@ function paint(items, mode) {
   renderKpis(rows);
   renderTasks();
   const head = el('div', { class: 'thead', 'aria-hidden': 'true' },
-    el('span'), el('span', { text: 'Product' }), el('span', { text: 'Stage' }), el('span', { text: `Last ${SPAN} days` }),
+    el('span'), el('span', { text: 'Product' }), el('span', { text: 'Stage' }), el("span", { text: `${SPAN} days` }),
     el('span', { class: 'r', text: '7 d' }), el('span', { class: 'r', text: 'Search' }), el('span', { class: 'r', text: 'Revenue' }), el('span'));
   $('products').replaceChildren(...(rows.length ? [head, ...rows.map((i) => buildRow(i.p, i.h, i.ev, open.has(i.p.slug)))] : [el('p', { class: 'empty', text: 'No products launched yet.' })]));
   $('prodn').textContent = rows.length;
