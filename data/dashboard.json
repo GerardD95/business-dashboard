@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-13T21:53:53Z",
+  "generated_at": "2026-12-14T08:37:56Z",
   "stage_gates": [
     14,
     45,
@@ -200,9 +200,68 @@
           "direct": 0
         }
       }
+    },
+    {
+      "slug": "hiring-signals",
+      "name": "Hiring Signals",
+      "problem": "Sales/recruiting/agency people want weekly leads on companies actively hiring for a role, from public ATS APIs",
+      "audience": "B2B sales, recruiters, freelancers/agencies",
+      "stage": "live",
+      "url": "https://gerardd95.github.io/hiring-signals/",
+      "repos": [
+        "GerardD95/hiring-signals"
+      ],
+      "launched": "2026-12-14",
+      "next_review": "2027-01-11",
+      "verdict": null,
+      "next_action": null,
+      "metrics": {
+        "weekly_visitors": 0,
+        "search_impressions": 0,
+        "conversions": 0,
+        "revenue": 0,
+        "notes": ""
+      }
+    },
+    {
+      "slug": "seller-fee-calculators",
+      "name": "Seller Fee Calculators",
+      "problem": "Online marketplace sellers can't quickly compute true profit after platform fees, shipping and taxes",
+      "audience": "Etsy/eBay/Amazon/Gumroad sellers",
+      "stage": "building",
+      "url": null,
+      "repos": [
+        "GerardD95/seller-fee-calculators"
+      ],
+      "launched": null,
+      "next_review": null,
+      "verdict": null,
+      "next_action": null,
+      "metrics": {
+        "weekly_visitors": 0,
+        "search_impressions": 0,
+        "conversions": 0,
+        "revenue": 0,
+        "notes": ""
+      }
     }
   ],
   "activity": [
+    {
+      "date": "2026-12-14",
+      "product": "seller-fee-calculators",
+      "text": "Approved: marketplace seller fee calculators"
+    },
+    {
+      "date": "2026-12-14",
+      "product": "hiring-signals",
+      "text": "Launched: free weekly lists of companies hiring by role, paid full lists not on sale yet"
+    },
+    {
+      "date": "2026-12-14",
+      "product": "hiring-signals",
+      "text": "Approved: weekly hiring-signal lead lists"
+    },
     {
       "date": "2026-12-13",
       "product": "eu-accessibility-statement",
