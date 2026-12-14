@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-14T08:37:56Z",
+  "generated_at": "2026-12-14T08:41:00Z",
   "stage_gates": [
     14,
     45,
@@ -228,13 +228,13 @@
       "name": "Seller Fee Calculators",
       "problem": "Online marketplace sellers can't quickly compute true profit after platform fees, shipping and taxes",
       "audience": "Etsy/eBay/Amazon/Gumroad sellers",
-      "stage": "building",
-      "url": null,
+      "stage": "live",
+      "url": "https://gerardd95.github.io/seller-fee-calculators/",
       "repos": [
         "GerardD95/seller-fee-calculators"
       ],
-      "launched": null,
-      "next_review": null,
+      "launched": "2026-12-14",
+      "next_review": "2027-01-11",
       "verdict": null,
       "next_action": null,
       "metrics": {
@@ -247,6 +247,11 @@
     }
   ],
   "activity": [
+    {
+      "date": "2026-12-14",
+      "product": "seller-fee-calculators",
+      "text": "Launched: free fee and profit calculators for Etsy, eBay, Amazon and Gumroad sellers, with sourced and dated rates"
+    },
     {
       "date": "2026-12-14",
       "product": "seller-fee-calculators",
