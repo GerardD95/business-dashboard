@@ -11,6 +11,18 @@
         "other": 0,
         "direct": 1
       }
+    },
+    {
+      "date": "2026-12-14",
+      "pv": 12,
+      "visits": 6,
+      "refs": {
+        "search": 0,
+        "github": 0,
+        "social": 0,
+        "other": 0,
+        "direct": 6
+      }
     }
   ],
   "cra-readiness-kit": [
@@ -24,6 +36,18 @@
         "social": 0,
         "other": 0,
         "direct": 2
+      }
+    },
+    {
+      "date": "2026-12-14",
+      "pv": 11,
+      "visits": 11,
+      "refs": {
+        "search": 0,
+        "github": 1,
+        "social": 0,
+        "other": 0,
+        "direct": 10
       }
     }
   ],
@@ -39,11 +63,49 @@
         "other": 0,
         "direct": 0
       }
+    },
+    {
+      "date": "2026-12-14",
+      "pv": 6,
+      "visits": 2,
+      "refs": {
+        "search": 0,
+        "github": 0,
+        "social": 0,
+        "other": 0,
+        "direct": 2
+      }
     }
   ],
   "zzp-calculators": [
     {
       "date": "2026-12-13",
+      "pv": 0,
+      "visits": 0,
+      "refs": {
+        "search": 0,
+        "github": 0,
+        "social": 0,
+        "other": 0,
+        "direct": 0
+      }
+    },
+    {
+      "date": "2026-12-14",
+      "pv": 0,
+      "visits": 0,
+      "refs": {
+        "search": 0,
+        "github": 0,
+        "social": 0,
+        "other": 0,
+        "direct": 0
+      }
+    }
+  ],
+  "eu-accessibility-statement": [
+    {
+      "date": "2026-12-14",
       "pv": 0,
       "visits": 0,
       "refs": {
