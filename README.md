@@ -7,6 +7,7 @@ Static vanilla JS (`index.html`, `app.js`, `style.css`). It loads `data/dashboar
 
 ## Data flow
 1. **Registry sync (coordinator, daily):** `scripts/sync-from-registry.sh --push` reads the PRIVATE `GerardD95/business-portfolio-registry` `registry.json` through `gh` auth, strips it to the sanitized shape, writes `data/dashboard.json`, and with `--push` commits and pushes. Existing `metrics` and `verdict` values per product (matched by `slug`) and the `github` block are preserved. Requires `gh` and `jq`.
+   The same sync copies the registry's `owner_tasks` wholesale (registry wins; never edit them here). They render read-only as "Your tasks" above Products: open tasks oldest first with age (amber after 14 days), done tasks under a "Done (n)" disclosure, open count in the header badge and in the healthy banner line.
 2. **Metrics (coordinator):** edit `products[].metrics` / `products[].verdict` in `data/dashboard.json` (e.g. `jq '(.products[]|select(.slug=="pricing-watch")|.metrics.weekly_visitors)=120' ...`), then commit and push. Sync keeps them.
 3. **GitHub refresh (automatic):** `.github/workflows/refresh.yml` runs every 6 h (and on demand) and rewrites the `github` block + `github_refreshed_at`. Traffic API is not public, so it is skipped.
 4. **Auto-discovery (automatic):** the same run lists public `GerardD95` repos with topic `business-portfolio` (excluding this repo, archived repos and repos also topic-tagged `infrastructure`). A repo that is not yet in any product's `repos` (and whose name is not an existing `slug`) is added as a provisional product with `provisional: true`: `slug` = repo name, `name` title-cased, `problem` = repo description, `repos` = [repo]. If its Pages/homepage URL answers HTTP 200 it becomes `stage: live` with `url` and `launched` = today; otherwise `stage: building`. Provisional `building` entries are promoted once Pages answers 200. `scripts/sync-from-registry.sh` keeps provisional products that the registry does not know yet; once the registry has an entry with the same slug (or listing the same repo) the registry entry replaces it and the flag disappears. The UI shows an "auto-discovered" warning on provisional products. Test offline with `DISCOVERY_FIXTURE=file.json scripts/refresh-github-stats.sh` (file = JSON array shaped like `users/<owner>/repos`); set `SKIP_DISCOVERY=1` to disable.
@@ -47,6 +48,8 @@ Never commit secrets or private registry details (source, next-step plans, inter
   }],
   "activity": [{ "date": "YYYY-MM-DD", "product": "slug", "text": "decision_log entry without date" }],
   "rejected": [{ "name": "Idea", "lesson": "why" }],
+  "owner_tasks": [{ "id": "kebab-case", "title": "short imperative", "why": "what it unlocks", "status": "open|done",
+      "added": "YYYY-MM-DD", "done_on": "YYYY-MM-DD|null", "product": "slug|null", "link": "https://… or null" }],
   "github": { "owner/repo": { "stars": 0, "open_issues": 0, "pushed_at": "", "archived": false,
       "last_commit": "ISO", "last_commit_message": "", "workflow": { "status": "completed", "conclusion": "success", "updated_at": "ISO" } } },
   "github_refreshed_at": "ISO-8601 UTC"

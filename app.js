@@ -284,7 +284,8 @@ function renderBanner(items, mode, d) {
     sub = flagged.map((i) => `${i.p.name}: ${i.ev.issues[0].text}`).join(' · ');
     title = `${bad ? '●' : '⚠'} ${flagged.length} issue${flagged.length === 1 ? '' : 's'} · Portfolio`; fav = bad ? '#e5484d' : '#d4a72c';
   } else if (items.every((i) => i.ev.verified)) {
-    cls = 'ok'; main = 'All healthy · nothing needs you'; title = '✓ Portfolio'; fav = '#2da44e';
+    const tn = openTasks(d).length;
+    cls = 'ok'; main = 'All healthy · ' + (tn ? `${tn} task${tn === 1 ? '' : 's'} for you below` : 'nothing needs you'); title = '✓ Portfolio'; fav = '#2da44e';
     sub = `${items.length} site${items.length === 1 ? '' : 's'} up, CI green`;
   } else {
     const sitesOk = items.every((i) => i.ev.site.s === 'ok' || i.ev.site.t === 'no site');
@@ -336,6 +337,45 @@ function renderActivity(d, items) {
   ul.replaceChildren(...latest.map((e) => li(e, varied)));
   if (!latest.length) ul.append(el('li', { class: 'empty', text: 'Nothing yet. Decisions and commits will show up here.' }));
   if (rest.length) ul.append(el('li', {}, el('details', {}, el('summary', { text: `Show history (${rest.length})` }), el('ul', { class: 'hist' }, ...rest.map((e) => li(e, true))))));
+}
+
+// Owner tasks (read-only; state lives in the registry) ------------------------
+const openTasks = (d) => (d.owner_tasks || []).filter((t) => t.status !== 'done');
+function taskAge(added) {
+  if (!isDateOnly(added || '')) return null;
+  const days = Math.max(0, Math.floor((Date.now() - new Date(added + 'T00:00:00')) / DAY));
+  return { days, text: days === 0 ? 'added today' : `open ${days} d` };
+}
+function taskItem(t, names, done) {
+  const meta = el('div', { class: 'tk-meta' });
+  if (t.product) meta.append(el('span', { class: 'chip', text: names[t.product] || t.product }));
+  if (done) { if (isDateOnly(t.done_on || '')) meta.append(el('span', { class: 'tk-age', text: 'done ' + fmtDate(new Date(t.done_on + 'T12:00:00')) })); }
+  else {
+    const age = taskAge(t.added);
+    if (age) meta.append(el('span', { class: 'tk-age' + (age.days >= 14 ? ' old' : ''), title: 'Added ' + t.added, text: age.text }));
+  }
+  const url = safeUrl(t.link);
+  if (url && !done) meta.append(el('a', { href: url, target: '_blank', rel: 'noopener', text: url.replace(/^https:\/\/(www\.)?/i, '').replace(/\/$/, '') + ' ↗' }));
+  return el('li', Object.assign({ class: 'tk' + (done ? ' done' : '') }, t.id ? { id: 'task-' + t.id } : {}),
+    el('div', {}, el('span', { class: 'tk-title', text: t.title || t.id || 'Untitled task' }), t.why ? el('span', { class: 'tk-why', text: t.why }) : null), meta);
+}
+function renderTasks(d) {
+  const all = Array.isArray(d.owner_tasks) ? d.owner_tasks : [];
+  const names = Object.fromEntries((d.products || []).map((p) => [p.slug, p.name]));
+  const open = openTasks(d).slice().sort((a, b) => (a.added || '9').localeCompare(b.added || '9'));
+  const done = all.filter((t) => t.status === 'done').sort((a, b) => (b.done_on || '').localeCompare(a.done_on || ''));
+  const ul = $('tasks');
+  const wasOpen = !!ul.querySelector('details[open]');
+  ul.replaceChildren(...open.map((t) => taskItem(t, names, false)));
+  if (!open.length) ul.append(el('li', { class: 'empty', text: 'Nothing needs you right now.' }));
+  if (done.length) {
+    const det = el('details', {}, el('summary', { text: `Done (${done.length})` }), el('ul', {}, ...done.map((t) => taskItem(t, names, true))));
+    det.open = wasOpen;
+    ul.append(el('li', {}, det));
+  }
+  const n = $('taskn');
+  n.hidden = false; n.className = 'badge' + (open.length ? '' : ' zero');
+  n.textContent = open.length; n.setAttribute('aria-label', `${open.length} open`);
 }
 
 // Main -------------------------------------------------------------------------
@@ -398,6 +438,7 @@ async function load(manual) {
     $('rejected').replaceChildren(...d.rejected.map((r) => el('li', {}, el('strong', { text: r.name }), r.lesson ? el('span', { text: r.lesson }) : null)));
     if (!d.rejected.length) $('rejected').append(el('li', { class: 'empty', text: 'Nothing killed yet.' }));
     $('rejn').textContent = `(${d.rejected.length})`;
+    renderTasks(d);
     paintSnapshot(d);
     const items = await Promise.all(d.products.map(async (p) => { const h = await checkProduct(p, d); return { p, h, ev: evaluate(p, d, h) }; }));
     paint(d, items, 'live');
@@ -408,6 +449,7 @@ async function load(manual) {
 }
 function paintSnapshot(d) {
   d.products = d.products || []; d.rejected = d.rejected || [];
+  renderTasks(d);
   paint(d, d.products.map((p) => { const h = snapshotHealth(p, d); return { p, h, ev: evaluate(p, d, h) }; }), 'pending');
 }
 function tick() {

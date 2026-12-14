@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Reads the PRIVATE registry via gh auth and writes the sanitized data/dashboard.json.
 # Preserves coordinator-written fields (metrics, verdict) and the Action-written "github" block.
+# owner_tasks is copied wholesale from the registry each run (registry wins).
 # Usage: scripts/sync-from-registry.sh [--push]
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -48,6 +49,9 @@ jq -n --argjson reg "$REG" --slurpfile old "$OUT" --arg now "$(date -u +%FT%TZ)"
       | { name: .n, lesson: (.l // "") } ]
       + [ $reg.ideas[] | select(.stage == "killed")
           | { name: .slug, lesson: ((.decision_log // [])[-1] // "" | .[11:]) } ]),
+    owner_tasks: ([ ($reg.owner_tasks // [])[]
+      | { id, title, why: (.why // ""), status: (.status // "open"), added: (.added // null),
+          done_on: (.done_on // null), product: (.product // null), link: (.link // null) } ]),
     github: ($o.github // {}),
     github_refreshed_at: ($o.github_refreshed_at // null)
   }' > "$OUT.tmp"

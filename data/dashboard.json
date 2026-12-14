@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-14T08:41:00Z",
+  "generated_at": "2026-12-14T22:00:59Z",
   "stage_gates": [
     14,
     45,
@@ -338,6 +338,48 @@
     {
       "name": "GitHub Actions sold on Marketplace",
       "lesson": "not possible"
+    }
+  ],
+  "owner_tasks": [
+    {
+      "id": "gumroad-account",
+      "title": "Open a free Gumroad account with payout details",
+      "why": "lets hiring-signals and seller-fee-calculators sell paid files (no monthly fee, Gumroad handles VAT)",
+      "status": "open",
+      "added": "2026-12-14",
+      "done_on": null,
+      "product": null,
+      "link": "https://gumroad.com"
+    },
+    {
+      "id": "cloudflare-pages-login",
+      "title": "Create a free Cloudflare account and add API token + account ID as GitHub secrets",
+      "why": "needed before any product can be monetised, GitHub Pages bars commercial use; only once a product shows traction",
+      "status": "open",
+      "added": "2026-12-14",
+      "done_on": null,
+      "product": null,
+      "link": null
+    },
+    {
+      "id": "impressum-details",
+      "title": "Decide on name and address for a German Impressum",
+      "why": "legally required before selling to German users; only once a product shows traction",
+      "status": "open",
+      "added": "2026-12-14",
+      "done_on": null,
+      "product": null,
+      "link": null
+    },
+    {
+      "id": "bing-webmaster-import",
+      "title": "Optional: import the Search Console property into Bing Webmaster Tools",
+      "why": "Bing search data on the dashboard",
+      "status": "open",
+      "added": "2026-12-14",
+      "done_on": null,
+      "product": null,
+      "link": null
     }
   ],
   "github": {

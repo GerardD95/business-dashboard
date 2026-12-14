@@ -4,6 +4,7 @@
 
 **What they need at a glance**
 - How many products, in which stage, total revenue, weekly visitors (summary strip).
+- Their own to-do list: owner-only tasks (payments, logins, domains, Impressum) with why each matters and how long it has been waiting ("Your tasks", above Products).
 - Per product: is it up, is CI green, how many days since launch, when is the next stage gate, and the verdict (on track / watch / at risk / kill candidate).
 - What happened recently (decisions and commits) and what was killed or rejected, with the lesson.
 
