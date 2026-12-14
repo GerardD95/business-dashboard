@@ -46,7 +46,7 @@ h1 { font-size: 20px; font-weight: 650; margin: 0; letter-spacing: -.01em; }
 
 main.wrap { padding-top: 22px; padding-bottom: 8px; }
 section { margin-bottom: 28px; }
-.sh { font-size: 13px; font-weight: 650; text-transform: uppercase; letter-spacing: .08em; color: var(--ink2); margin: 0 0 8px; letter-spacing: .01em; display: flex; align-items: baseline; gap: 8px; }
+.sh { font-size: 13px; font-weight: 650; text-transform: uppercase; letter-spacing: .08em; color: var(--ink2); margin: 0 0 8px; display: flex; align-items: baseline; gap: 8px; }
 .count { font: 500 13.5px var(--mono); color: var(--ink3); }
 .sh-row { display: flex; justify-content: space-between; align-items: baseline; }
 .legend { font-size: 13.5px; color: var(--ink3); display: flex; align-items: center; gap: 5px; }
