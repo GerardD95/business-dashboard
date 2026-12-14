@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-14T22:00:59Z",
+  "generated_at": "2026-12-14T22:03:40Z",
   "stage_gates": [
     14,
     45,
@@ -350,26 +350,6 @@
       "done_on": null,
       "product": null,
       "link": "https://gumroad.com"
-    },
-    {
-      "id": "cloudflare-pages-login",
-      "title": "Create a free Cloudflare account and add API token + account ID as GitHub secrets",
-      "why": "needed before any product can be monetised, GitHub Pages bars commercial use; only once a product shows traction",
-      "status": "open",
-      "added": "2026-12-14",
-      "done_on": null,
-      "product": null,
-      "link": null
-    },
-    {
-      "id": "impressum-details",
-      "title": "Decide on name and address for a German Impressum",
-      "why": "legally required before selling to German users; only once a product shows traction",
-      "status": "open",
-      "added": "2026-12-14",
-      "done_on": null,
-      "product": null,
-      "link": null
     },
     {
       "id": "bing-webmaster-import",
