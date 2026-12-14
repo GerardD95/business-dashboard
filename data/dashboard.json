@@ -268,14 +268,14 @@
     "GerardD95/business-dashboard": {
       "stars": 0,
       "open_issues": 0,
-      "pushed_at": "2026-12-13T16:15:58Z",
+      "pushed_at": "2026-12-13T21:53:56Z",
       "archived": false,
-      "last_commit": "2026-12-13T16:15:54Z",
+      "last_commit": "2026-12-13T21:53:53Z",
       "last_commit_message": "Sync dashboard data from registry",
       "workflow": {
-        "status": "queued",
+        "status": "in_progress",
         "conclusion": null,
-        "updated_at": "2026-12-13T16:15:59Z"
+        "updated_at": "2026-12-14T07:52:55Z"
       }
     },
     "GerardD95/cra-readiness-action": {
@@ -294,42 +294,68 @@
     "GerardD95/cra-readiness-site": {
       "stars": 0,
       "open_issues": 0,
-      "pushed_at": "2026-12-13T16:12:34Z",
+      "pushed_at": "2026-12-13T21:51:45Z",
       "archived": false,
-      "last_commit": "2026-12-13T16:12:32Z",
-      "last_commit_message": "Visual identity: dark-first security tooling, timeline hero, section navigator, keyboard answering, severity, badge",
+      "last_commit": "2026-12-13T21:51:43Z",
+      "last_commit_message": "Add distribution plan and drafts",
       "workflow": {
         "status": "completed",
         "conclusion": "success",
-        "updated_at": "2026-12-13T16:13:01Z"
+        "updated_at": "2026-12-13T21:52:12Z"
+      }
+    },
+    "GerardD95/eu-accessibility-statement": {
+      "stars": 0,
+      "open_issues": 0,
+      "pushed_at": "2026-12-13T22:04:11Z",
+      "archived": false,
+      "last_commit": "2026-12-13T22:04:09Z",
+      "last_commit_message": "Polish: hide empty sections, step counter, favicon, hero layout, badge clearance",
+      "workflow": {
+        "status": "completed",
+        "conclusion": "success",
+        "updated_at": "2026-12-13T22:04:32Z"
       }
     },
     "GerardD95/eu-einvoice-tool": {
       "stars": 0,
       "open_issues": 0,
-      "pushed_at": "2026-12-13T16:14:15Z",
+      "pushed_at": "2026-12-13T21:51:29Z",
       "archived": false,
-      "last_commit": "2026-12-13T16:14:13Z",
-      "last_commit_message": "Copy self-hosted fonts into dist",
+      "last_commit": "2026-12-13T21:51:27Z",
+      "last_commit_message": "Add distribution plan and ready-to-post drafts",
       "workflow": {
         "status": "completed",
         "conclusion": "success",
-        "updated_at": "2026-12-13T16:14:48Z"
+        "updated_at": "2026-12-13T21:51:55Z"
       }
     },
     "GerardD95/pricing-watch": {
       "stars": 0,
       "open_issues": 0,
-      "pushed_at": "2026-12-13T16:15:06Z",
+      "pushed_at": "2026-12-13T21:52:03Z",
       "archived": false,
-      "last_commit": "2026-12-13T16:15:06Z",
-      "last_commit_message": "data: daily snapshot 2026-12-13",
+      "last_commit": "2026-12-13T21:52:01Z",
+      "last_commit_message": "Add distribution plan and drafts",
       "workflow": {
         "status": "completed",
         "conclusion": "success",
-        "updated_at": "2026-12-13T16:15:19Z"
+        "updated_at": "2026-12-13T21:52:13Z"
+      }
+    },
+    "GerardD95/zzp-calculators": {
+      "stars": 0,
+      "open_issues": 0,
+      "pushed_at": "2026-12-13T21:55:57Z",
+      "archived": false,
+      "last_commit": "2026-12-13T21:55:56Z",
+      "last_commit_message": "Polish: collapse AOV/pensioen options, compact period toggle, smaller headline, nav fade",
+      "workflow": {
+        "status": "completed",
+        "conclusion": "success",
+        "updated_at": "2026-12-13T21:56:31Z"
       }
     }
   },
-  "github_refreshed_at": "2026-12-13T16:16:07Z"
+  "github_refreshed_at": "2026-12-14T07:53:11Z"
 }
