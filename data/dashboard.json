@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-14T22:13:39Z",
+  "generated_at": "2026-12-14T22:45:13Z",
   "stage_gates": [
     14,
     45,
@@ -228,12 +228,22 @@
     {
       "date": "2026-12-14",
       "product": "seller-fee-calculators",
+      "text": "Preparing a paid version for sale on Gumroad"
+    },
+    {
+      "date": "2026-12-14",
+      "product": "seller-fee-calculators",
       "text": "Launched: free fee and profit calculators for Etsy, eBay, Amazon and Gumroad sellers, with sourced and dated rates"
     },
     {
       "date": "2026-12-14",
       "product": "seller-fee-calculators",
       "text": "Approved: marketplace seller fee calculators"
+    },
+    {
+      "date": "2026-12-14",
+      "product": "hiring-signals",
+      "text": "Preparing a paid version for sale on Gumroad"
     },
     {
       "date": "2026-12-14",
@@ -323,9 +333,9 @@
       "id": "gumroad-account",
       "title": "Open a free Gumroad account with payout details",
       "why": "lets hiring-signals and seller-fee-calculators sell paid files (no monthly fee, Gumroad handles VAT)",
-      "status": "open",
+      "status": "done",
       "added": "2026-12-14",
-      "done_on": null,
+      "done_on": "2026-12-14",
       "product": null,
       "link": "https://gumroad.com"
     },
@@ -333,6 +343,26 @@
       "id": "bing-webmaster-import",
       "title": "Optional: import the Search Console property into Bing Webmaster Tools",
       "why": "Bing search data on the dashboard",
+      "status": "open",
+      "added": "2026-12-14",
+      "done_on": null,
+      "product": null,
+      "link": null
+    },
+    {
+      "id": "gumroad-payout-email",
+      "title": "Confirm your Gumroad email and add a payout method",
+      "why": "Gumroad won't publish a product until both are set",
+      "status": "open",
+      "added": "2026-12-14",
+      "done_on": null,
+      "product": null,
+      "link": "https://gumroad.com/settings/payments"
+    },
+    {
+      "id": "gumroad-browser-signin",
+      "title": "Sign in to Gumroad once in the Claude desktop app's built-in browser",
+      "why": "lets Claude create and update the listings for you",
       "status": "open",
       "added": "2026-12-14",
       "done_on": null,
