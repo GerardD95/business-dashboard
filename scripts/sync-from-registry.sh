@@ -21,7 +21,7 @@ jq -n --argjson reg "$REG" --slurpfile old "$OUT" --arg now "$(date -u +%FT%TZ)"
     generated_at: $now,
     stage_gates: [14, 45, 90, 180],
     products: ([ $reg.ideas[]
-      | select(.stage != "killed" and .stage != "idea")
+      | select(.stage != "killed" and .stage != "idea" and (.infrastructure != true))
       | . as $i
       | ($prev[$i.slug] // {}) as $p
       | {
