@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-14T23:05:56Z",
+  "generated_at": "2026-12-14T23:34:27Z",
   "stage_gates": [
     14,
     45,
@@ -228,6 +228,11 @@
     {
       "date": "2026-12-15",
       "product": "seller-fee-calculators",
+      "text": "Paid spreadsheet on sale on Gumroad for $15, linked from the free calculators"
+    },
+    {
+      "date": "2026-12-15",
+      "product": "seller-fee-calculators",
       "text": "Gumroad fee calculation corrected after review; paid spreadsheet passed review after fixes"
     },
     {
@@ -363,9 +368,9 @@
       "id": "gumroad-payout-email",
       "title": "Confirm your Gumroad email and add a payout method",
       "why": "Gumroad won't publish a product until both are set",
-      "status": "open",
+      "status": "done",
       "added": "2026-12-14",
-      "done_on": null,
+      "done_on": "2026-12-15",
       "product": null,
       "link": "https://gumroad.com/settings/payments"
     },
@@ -373,9 +378,9 @@
       "id": "gumroad-browser-signin",
       "title": "Sign in to Gumroad once in the Claude desktop app's built-in browser",
       "why": "lets Claude create and update the listings for you",
-      "status": "open",
+      "status": "done",
       "added": "2026-12-14",
-      "done_on": null,
+      "done_on": "2026-12-15",
       "product": null,
       "link": null
     }
