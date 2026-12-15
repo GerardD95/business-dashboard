@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-15T14:26:54Z",
+  "generated_at": "2026-12-15T14:32:37Z",
   "stage_gates": [
     14,
     45,
@@ -267,6 +267,11 @@
     {
       "date": "2026-12-15",
       "product": "zzp-calculators",
+      "text": "Paid ZZP Jaarplanner 2027 on sale on Gumroad for EUR 19, published automatically"
+    },
+    {
+      "date": "2026-12-15",
+      "product": "zzp-calculators",
       "text": "Paid 2027 tax and hourly-rate planner spreadsheet (EUR 19) passed independent review; waiting to be listed on Gumroad"
     },
     {
@@ -417,9 +422,9 @@
       "id": "list-zzp-jaarplanner",
       "title": "ZZP Jaarplanner 2027: no action needed once the Gumroad API token is added (Claude publishes it automatically)",
       "why": "second paid product (EUR 19) for Dutch freelancers is ready; the cloud daily run has no browser to create the listing",
-      "status": "open",
+      "status": "done",
       "added": "2026-12-15",
-      "done_on": null,
+      "done_on": "2026-12-15",
       "product": "zzp-calculators",
       "link": null
     },
