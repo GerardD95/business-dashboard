@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-15T18:25:20Z",
+  "generated_at": "2026-12-15T21:18:19Z",
   "stage_gates": [
     14,
     45,
@@ -258,6 +258,11 @@
       "date": "2026-12-15",
       "product": "seller-fee-calculators",
       "text": "Gumroad fee calculation corrected after review; paid spreadsheet passed review after fixes"
+    },
+    {
+      "date": "2026-12-15",
+      "product": "hiring-signals",
+      "text": "Full list now marks companies new to a role since last week, not just fresh postings"
     },
     {
       "date": "2026-12-15",
