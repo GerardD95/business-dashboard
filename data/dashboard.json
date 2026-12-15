@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-15T07:51:51Z",
+  "generated_at": "2026-12-15T14:19:05Z",
   "stage_gates": [
     14,
     45,
@@ -415,7 +415,7 @@
     },
     {
       "id": "list-zzp-jaarplanner",
-      "title": "Ask Claude in the desktop app to list the ZZP Jaarplanner 2027 on Gumroad, then upload its files",
+      "title": "ZZP Jaarplanner 2027: no action needed once the Gumroad API token is added (Claude publishes it automatically)",
       "why": "second paid product (EUR 19) for Dutch freelancers is ready; the cloud daily run has no browser to create the listing",
       "status": "open",
       "added": "2026-12-15",
@@ -432,6 +432,16 @@
       "done_on": null,
       "product": null,
       "link": null
+    },
+    {
+      "id": "gumroad-api-token",
+      "title": "Create a Gumroad API token and add it as GitHub secret GUMROAD_ACCESS_TOKEN in the registry repo",
+      "why": "one-time step that ends all manual Gumroad uploads: Claude can then create, update and publish products itself",
+      "status": "open",
+      "added": "2026-12-15",
+      "done_on": null,
+      "product": null,
+      "link": "https://gumroad.com/settings/advanced"
     }
   ],
   "github": {
