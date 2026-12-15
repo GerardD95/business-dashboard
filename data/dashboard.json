@@ -435,19 +435,6 @@
     }
   ],
   "github": {
-    "GerardD95/business-dashboard": {
-      "stars": 0,
-      "open_issues": 0,
-      "pushed_at": "2026-12-13T21:53:56Z",
-      "archived": false,
-      "last_commit": "2026-12-13T21:53:53Z",
-      "last_commit_message": "Sync dashboard data from registry",
-      "workflow": {
-        "status": "in_progress",
-        "conclusion": null,
-        "updated_at": "2026-12-14T07:52:55Z"
-      }
-    },
     "GerardD95/cra-readiness-action": {
       "stars": 0,
       "open_issues": 0,
@@ -500,17 +487,43 @@
         "updated_at": "2026-12-13T21:51:55Z"
       }
     },
-    "GerardD95/pricing-watch": {
+    "GerardD95/hiring-signals": {
       "stars": 0,
       "open_issues": 0,
-      "pushed_at": "2026-12-13T21:52:03Z",
+      "pushed_at": "2026-12-14T22:59:19Z",
       "archived": false,
-      "last_commit": "2026-12-13T21:52:01Z",
-      "last_commit_message": "Add distribution plan and drafts",
+      "last_commit": "2026-12-14T08:44:21Z",
+      "last_commit_message": "Polish: dedupe locations, diverse signals table, compact mobile rows, linked stats, premium copy",
       "workflow": {
         "status": "completed",
         "conclusion": "success",
-        "updated_at": "2026-12-13T21:52:13Z"
+        "updated_at": "2026-12-14T08:45:09Z"
+      }
+    },
+    "GerardD95/pricing-watch": {
+      "stars": 0,
+      "open_issues": 0,
+      "pushed_at": "2026-12-14T22:42:11Z",
+      "archived": false,
+      "last_commit": "2026-12-14T22:42:10Z",
+      "last_commit_message": "data: daily snapshot 2026-12-14",
+      "workflow": {
+        "status": "completed",
+        "conclusion": "success",
+        "updated_at": "2026-12-14T22:42:22Z"
+      }
+    },
+    "GerardD95/seller-fee-calculators": {
+      "stars": 0,
+      "open_issues": 0,
+      "pushed_at": "2026-12-14T23:32:54Z",
+      "archived": false,
+      "last_commit": "2026-12-14T23:32:51Z",
+      "last_commit_message": "Turn on Get-the-spreadsheet box: Gumroad listing is live",
+      "workflow": {
+        "status": "completed",
+        "conclusion": "success",
+        "updated_at": "2026-12-14T23:33:15Z"
       }
     },
     "GerardD95/zzp-calculators": {
@@ -527,5 +540,5 @@
       }
     }
   },
-  "github_refreshed_at": "2026-12-14T07:53:11Z"
+  "github_refreshed_at": "2026-12-15T10:04:50Z"
 }
