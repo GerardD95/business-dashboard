@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-14T23:34:27Z",
+  "generated_at": "2026-12-15T07:51:51Z",
   "stage_gates": [
     14,
     45,
@@ -265,6 +265,11 @@
       "text": "Paid version on hold: delivery must be automatic, coverage larger and weekly changes visible before charging"
     },
     {
+      "date": "2026-12-15",
+      "product": "zzp-calculators",
+      "text": "Paid 2027 tax and hourly-rate planner spreadsheet (EUR 19) passed independent review; waiting to be listed on Gumroad"
+    },
+    {
       "date": "2026-12-14",
       "product": "seller-fee-calculators",
       "text": "Preparing a paid version for sale on Gumroad"
@@ -405,6 +410,26 @@
       "status": "done",
       "added": "2026-12-14",
       "done_on": "2026-12-15",
+      "product": null,
+      "link": null
+    },
+    {
+      "id": "list-zzp-jaarplanner",
+      "title": "Ask Claude in the desktop app to list the ZZP Jaarplanner 2027 on Gumroad, then upload its files",
+      "why": "second paid product (EUR 19) for Dutch freelancers is ready; the cloud daily run has no browser to create the listing",
+      "status": "open",
+      "added": "2026-12-15",
+      "done_on": null,
+      "product": "zzp-calculators",
+      "link": null
+    },
+    {
+      "id": "daily-loop-repo-access",
+      "title": "Recreate the daily-loop scheduled task in a chat that adds every product repo, and allow gerardd95.github.io in network settings",
+      "why": "today's run could only reach the registry and dashboard, so it could not fix product sites, add Gumroad links or do distribution work",
+      "status": "open",
+      "added": "2026-12-15",
+      "done_on": null,
       "product": null,
       "link": null
     }
