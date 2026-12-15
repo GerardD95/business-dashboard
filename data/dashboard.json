@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-15T21:40:39Z",
+  "generated_at": "2026-12-15T21:42:46Z",
   "stage_gates": [
     14,
     45,
@@ -258,6 +258,16 @@
       "date": "2026-12-15",
       "product": "seller-fee-calculators",
       "text": "Gumroad fee calculation corrected after review; paid spreadsheet passed review after fixes"
+    },
+    {
+      "date": "2026-12-15",
+      "product": "hiring-signals",
+      "text": "Paid membership linked from every page of the free site"
+    },
+    {
+      "date": "2026-12-15",
+      "product": "hiring-signals",
+      "text": "Paid weekly list on sale on Gumroad for EUR 9 a month, delivered automatically every Monday"
     },
     {
       "date": "2026-12-15",
