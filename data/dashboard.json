@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-15T14:32:37Z",
+  "generated_at": "2026-12-15T14:35:25Z",
   "stage_gates": [
     14,
     45,
@@ -432,9 +432,9 @@
       "id": "daily-loop-repo-access",
       "title": "Recreate the daily-loop scheduled task in a chat that adds every product repo, and allow gerardd95.github.io in network settings",
       "why": "today's run could only reach the registry and dashboard, so it could not fix product sites, add Gumroad links or do distribution work",
-      "status": "open",
+      "status": "done",
       "added": "2026-12-15",
-      "done_on": null,
+      "done_on": "2026-12-15",
       "product": null,
       "link": null
     },
