@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-15T21:18:19Z",
+  "generated_at": "2026-12-15T21:40:39Z",
   "stage_gates": [
     14,
     45,
@@ -462,6 +462,16 @@
       "done_on": "2026-12-15",
       "product": null,
       "link": "https://gumroad.com/settings/advanced"
+    },
+    {
+      "id": "mute-actions-emails",
+      "title": "Set Watch to Ignore on the 11 portfolio repos (or Actions notifications to 'On GitHub' only)",
+      "why": "stops email about failed workflow runs; GitHub has no API or repo setting Claude can change for this",
+      "status": "open",
+      "added": "2026-12-15",
+      "done_on": null,
+      "product": null,
+      "link": "https://github.com/settings/notifications"
     }
   ],
   "github": {
