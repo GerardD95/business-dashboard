@@ -23,6 +23,18 @@
         "other": 0,
         "direct": 6
       }
+    },
+    {
+      "date": "2026-12-15",
+      "pv": 14,
+      "visits": 8,
+      "refs": {
+        "search": 0,
+        "github": 0,
+        "social": 0,
+        "other": 0,
+        "direct": 8
+      }
     }
   ],
   "cra-readiness-kit": [
@@ -48,6 +60,18 @@
         "social": 0,
         "other": 0,
         "direct": 10
+      }
+    },
+    {
+      "date": "2026-12-15",
+      "pv": 17,
+      "visits": 16,
+      "refs": {
+        "search": 0,
+        "github": 1,
+        "social": 0,
+        "other": 0,
+        "direct": 15
       }
     }
   ],
@@ -75,6 +99,18 @@
         "other": 0,
         "direct": 2
       }
+    },
+    {
+      "date": "2026-12-15",
+      "pv": 13,
+      "visits": 5,
+      "refs": {
+        "search": 0,
+        "github": 0,
+        "social": 0,
+        "other": 0,
+        "direct": 5
+      }
     }
   ],
   "zzp-calculators": [
@@ -101,11 +137,63 @@
         "other": 0,
         "direct": 0
       }
+    },
+    {
+      "date": "2026-12-15",
+      "pv": 0,
+      "visits": 0,
+      "refs": {
+        "search": 0,
+        "github": 0,
+        "social": 0,
+        "other": 0,
+        "direct": 0
+      }
     }
   ],
   "eu-accessibility-statement": [
     {
       "date": "2026-12-14",
+      "pv": 0,
+      "visits": 0,
+      "refs": {
+        "search": 0,
+        "github": 0,
+        "social": 0,
+        "other": 0,
+        "direct": 0
+      }
+    },
+    {
+      "date": "2026-12-15",
+      "pv": 0,
+      "visits": 0,
+      "refs": {
+        "search": 0,
+        "github": 0,
+        "social": 0,
+        "other": 0,
+        "direct": 0
+      }
+    }
+  ],
+  "hiring-signals": [
+    {
+      "date": "2026-12-15",
+      "pv": 0,
+      "visits": 0,
+      "refs": {
+        "search": 0,
+        "github": 0,
+        "social": 0,
+        "other": 0,
+        "direct": 0
+      }
+    }
+  ],
+  "seller-fee-calculators": [
+    {
+      "date": "2026-12-15",
       "pv": 0,
       "visits": 0,
       "refs": {
