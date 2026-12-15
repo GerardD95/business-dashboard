@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-15T14:35:25Z",
+  "generated_at": "2026-12-15T15:16:35Z",
   "stage_gates": [
     14,
     45,
@@ -263,6 +263,11 @@
       "date": "2026-12-15",
       "product": "hiring-signals",
       "text": "Paid version on hold: delivery must be automatic, coverage larger and weekly changes visible before charging"
+    },
+    {
+      "date": "2026-12-15",
+      "product": "zzp-calculators",
+      "text": "Paid Jaarplanner now linked from every free calculator and guide page"
     },
     {
       "date": "2026-12-15",
