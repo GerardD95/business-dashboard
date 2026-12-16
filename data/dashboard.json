@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-16T00:21:27Z",
+  "generated_at": "2026-12-16T03:56:45Z",
   "stage_gates": [
     14,
     45,
@@ -249,6 +249,16 @@
     }
   ],
   "activity": [
+    {
+      "date": "2026-12-16",
+      "product": "eu-accessibility-statement",
+      "text": "German guide now cites the right law sections for the disproportionate-burden exception"
+    },
+    {
+      "date": "2026-12-16",
+      "product": "eu-accessibility-statement",
+      "text": "Paid EAA Accessibility Kit (EUR 24, NL/DE/EN self-check workbook and templates) on sale and linked from the free generator and guides"
+    },
     {
       "date": "2026-12-16",
       "product": "eu-einvoice-tool",
