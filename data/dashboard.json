@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-16T03:56:45Z",
+  "generated_at": "2026-12-16T05:49:20Z",
   "stage_gates": [
     14,
     45,
@@ -497,6 +497,26 @@
       "done_on": null,
       "product": null,
       "link": "https://github.com/settings/notifications"
+    },
+    {
+      "id": "brand-domain-impressum",
+      "title": "Decide on one brand domain and an Impressum route for the product sites",
+      "why": "Recommended: one neutral domain (about EUR 10-15 a year) on free Cloudflare Pages, plus your address or an address service (about EUR 5-10 a month) for the Impressum. The sites now sell, GitHub Pages terms rule out sites aimed at commercial transactions, German pages with buy links need an Impressum, and every week on gerardd95.github.io is indexing work that a later move resets",
+      "status": "open",
+      "added": "2026-12-16",
+      "done_on": null,
+      "product": null,
+      "link": "https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits"
+    },
+    {
+      "id": "post-distribution-drafts",
+      "title": "Post 2 prepared drafts a week from your own accounts (about 20 minutes)",
+      "why": "Recommended, free: no channel that reaches buyers works without a personal account (Reddit, Hacker News, LinkedIn, freelancer forums), so the 4 paid products have had no human visitors; the drafts are in each product's distribution folder",
+      "status": "open",
+      "added": "2026-12-16",
+      "done_on": null,
+      "product": null,
+      "link": null
     }
   ],
   "github": {
