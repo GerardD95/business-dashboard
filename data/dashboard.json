@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-16T05:49:20Z",
+  "generated_at": "2026-12-16T06:16:10Z",
   "stage_gates": [
     14,
     45,
@@ -252,12 +252,22 @@
     {
       "date": "2026-12-16",
       "product": "eu-accessibility-statement",
+      "text": "Distribution plan and nine ready-to-post NL/EN/DE drafts added to the repo"
+    },
+    {
+      "date": "2026-12-16",
+      "product": "eu-accessibility-statement",
       "text": "German guide now cites the right law sections for the disproportionate-burden exception"
     },
     {
       "date": "2026-12-16",
       "product": "eu-accessibility-statement",
       "text": "Paid EAA Accessibility Kit (EUR 24, NL/DE/EN self-check workbook and templates) on sale and linked from the free generator and guides"
+    },
+    {
+      "date": "2026-12-16",
+      "product": "zzp-calculators",
+      "text": "Distribution plan and six ready-to-post Dutch drafts added to the repo"
     },
     {
       "date": "2026-12-16",
@@ -388,11 +398,6 @@
       "date": "2026-12-13",
       "product": "eu-einvoice-tool",
       "text": "Redesigned, now in German, Dutch and English"
-    },
-    {
-      "date": "2026-12-13",
-      "product": "eu-einvoice-tool",
-      "text": "Launched: free invoice converter, validated against the official rules"
     }
   ],
   "rejected": [
@@ -510,13 +515,13 @@
     },
     {
       "id": "post-distribution-drafts",
-      "title": "Post 2 prepared drafts a week from your own accounts (about 20 minutes)",
+      "title": "Post 2 prepared drafts a week from your own accounts (about 20 minutes); this week: the LinkedIn posts in zzp-calculators and eu-accessibility-statement distribution/DRAFTS.md",
       "why": "Recommended, free: no channel that reaches buyers works without a personal account (Reddit, Hacker News, LinkedIn, freelancer forums), so the 4 paid products have had no human visitors; the drafts are in each product's distribution folder",
       "status": "open",
       "added": "2026-12-16",
       "done_on": null,
       "product": null,
-      "link": null
+      "link": "https://github.com/GerardD95/zzp-calculators/blob/main/distribution/DRAFTS.md"
     }
   ],
   "github": {
