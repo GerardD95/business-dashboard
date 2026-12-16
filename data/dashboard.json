@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-16T06:16:10Z",
+  "generated_at": "2026-12-16T09:22:03Z",
   "stage_gates": [
     14,
     45,
@@ -252,6 +252,11 @@
     {
       "date": "2026-12-16",
       "product": "eu-accessibility-statement",
+      "text": "Visits are now counted (anonymous, cookie-free) and new pages are announced to Bing via IndexNow on every update"
+    },
+    {
+      "date": "2026-12-16",
+      "product": "eu-accessibility-statement",
       "text": "Distribution plan and nine ready-to-post NL/EN/DE drafts added to the repo"
     },
     {
@@ -263,6 +268,11 @@
       "date": "2026-12-16",
       "product": "eu-accessibility-statement",
       "text": "Paid EAA Accessibility Kit (EUR 24, NL/DE/EN self-check workbook and templates) on sale and linked from the free generator and guides"
+    },
+    {
+      "date": "2026-12-16",
+      "product": "zzp-calculators",
+      "text": "Visits are now counted (anonymous, cookie-free) and new pages are announced to Bing via IndexNow on every update"
     },
     {
       "date": "2026-12-16",
@@ -388,16 +398,6 @@
       "date": "2026-12-13",
       "product": "cra-readiness-kit",
       "text": "Redesigned with a security-tool look"
-    },
-    {
-      "date": "2026-12-13",
-      "product": "cra-readiness-kit",
-      "text": "Launched: EU CRA readiness checklist"
-    },
-    {
-      "date": "2026-12-13",
-      "product": "eu-einvoice-tool",
-      "text": "Redesigned, now in German, Dutch and English"
     }
   ],
   "rejected": [
