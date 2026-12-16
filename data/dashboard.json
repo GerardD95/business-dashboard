@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-15T21:42:46Z",
+  "generated_at": "2026-12-16T00:21:27Z",
   "stage_gates": [
     14,
     45,
@@ -249,6 +249,11 @@
     }
   ],
   "activity": [
+    {
+      "date": "2026-12-16",
+      "product": "eu-einvoice-tool",
+      "text": "New German guide for Kleinunternehmer (receive yes, issue no), linked from the other guides"
+    },
     {
       "date": "2026-12-15",
       "product": "seller-fee-calculators",
