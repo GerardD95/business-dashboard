@@ -554,14 +554,14 @@
     "GerardD95/eu-accessibility-statement": {
       "stars": 0,
       "open_issues": 0,
-      "pushed_at": "2026-12-16T03:50:41Z",
+      "pushed_at": "2026-12-16T09:14:09Z",
       "archived": false,
-      "last_commit": "2026-12-16T03:50:38Z",
-      "last_commit_message": "Link the paid EAA Accessibility Kit from the generator and guides (config/payment.json); fix German burden citation to BFSG §§ 16, 17 + Anlage 4",
+      "last_commit": "2026-12-16T09:14:07Z",
+      "last_commit_message": "Site kit: cookie-free visit counter (owner opt-out with ?me=1) and IndexNow ping workflow; privacy line says so",
       "workflow": {
         "status": "completed",
         "conclusion": "success",
-        "updated_at": "2026-12-16T03:51:09Z"
+        "updated_at": "2026-12-16T09:16:31Z"
       }
     },
     "GerardD95/eu-einvoice-tool": {
@@ -593,14 +593,14 @@
     "GerardD95/pricing-watch": {
       "stars": 0,
       "open_issues": 0,
-      "pushed_at": "2026-12-16T01:13:24Z",
+      "pushed_at": "2026-12-16T15:59:47Z",
       "archived": false,
-      "last_commit": "2026-12-16T01:13:23Z",
+      "last_commit": "2026-12-16T15:59:46Z",
       "last_commit_message": "data: daily snapshot 2026-12-16",
       "workflow": {
         "status": "completed",
-        "conclusion": "failure",
-        "updated_at": "2026-12-16T01:13:31Z"
+        "conclusion": "success",
+        "updated_at": "2026-12-16T15:59:57Z"
       }
     },
     "GerardD95/seller-fee-calculators": {
@@ -619,16 +619,16 @@
     "GerardD95/zzp-calculators": {
       "stars": 0,
       "open_issues": 0,
-      "pushed_at": "2026-12-15T15:15:20Z",
+      "pushed_at": "2026-12-16T09:14:19Z",
       "archived": false,
-      "last_commit": "2026-12-15T15:15:17Z",
-      "last_commit_message": "Link the paid ZZP Jaarplanner 2027 from every calculator and guide (config/payment.json); free tools unchanged",
+      "last_commit": "2026-12-16T09:14:12Z",
+      "last_commit_message": "Site kit: cookie-free visit counter (owner opt-out with ?me=1) and IndexNow ping workflow; privacy line says so",
       "workflow": {
         "status": "completed",
         "conclusion": "success",
-        "updated_at": "2026-12-15T15:15:57Z"
+        "updated_at": "2026-12-16T09:16:31Z"
       }
     }
   },
-  "github_refreshed_at": "2026-12-16T05:56:42Z"
+  "github_refreshed_at": "2026-12-16T17:13:39Z"
 }
