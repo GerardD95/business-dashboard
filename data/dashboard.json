@@ -92,22 +92,22 @@
       "verdict": null,
       "next_action": null,
       "metrics": {
-        "weekly_visitors": 5,
+        "weekly_visitors": 7,
         "search_impressions": 0,
         "conversions": 0,
         "revenue": 0,
-        "notes": "Counter: 5 visits / 13 page views since 2026-12-13; referrers search 0, github 0, social 0, other 0, direct 5. Includes owner/bot visits; no search data without Search Console.",
+        "notes": "Counter: 7 visits / 16 page views since 2026-12-13; referrers search 0, github 0, social 0, other 0, direct 7. Includes owner/bot visits; no search data without Search Console.",
         "history": [
-          5
+          7
         ],
-        "total_visits": 5,
-        "total_pageviews": 13,
+        "total_visits": 7,
+        "total_pageviews": 16,
         "referrers": {
           "search": 0,
           "github": 0,
           "social": 0,
           "other": 0,
-          "direct": 5
+          "direct": 7
         }
       }
     },

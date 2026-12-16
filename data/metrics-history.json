@@ -138,14 +138,14 @@
     },
     {
       "date": "2026-12-16",
-      "pv": 13,
-      "visits": 5,
+      "pv": 16,
+      "visits": 7,
       "refs": {
         "search": 0,
         "github": 0,
         "social": 0,
         "other": 0,
-        "direct": 5
+        "direct": 7
       }
     }
   ],
