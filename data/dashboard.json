@@ -549,53 +549,53 @@
     "GerardD95/eu-accessibility-statement": {
       "stars": 0,
       "open_issues": 0,
-      "pushed_at": "2026-12-13T22:04:11Z",
+      "pushed_at": "2026-12-16T03:50:41Z",
       "archived": false,
-      "last_commit": "2026-12-13T22:04:09Z",
-      "last_commit_message": "Polish: hide empty sections, step counter, favicon, hero layout, badge clearance",
+      "last_commit": "2026-12-16T03:50:38Z",
+      "last_commit_message": "Link the paid EAA Accessibility Kit from the generator and guides (config/payment.json); fix German burden citation to BFSG §§ 16, 17 + Anlage 4",
       "workflow": {
         "status": "completed",
         "conclusion": "success",
-        "updated_at": "2026-12-13T22:04:32Z"
+        "updated_at": "2026-12-16T03:51:09Z"
       }
     },
     "GerardD95/eu-einvoice-tool": {
       "stars": 0,
       "open_issues": 0,
-      "pushed_at": "2026-12-13T21:51:29Z",
+      "pushed_at": "2026-12-16T00:21:04Z",
       "archived": false,
-      "last_commit": "2026-12-13T21:51:27Z",
-      "last_commit_message": "Add distribution plan and ready-to-post drafts",
+      "last_commit": "2026-12-16T00:21:02Z",
+      "last_commit_message": "Guide: E-Rechnung für Kleinunternehmer (§ 19 UStG), linked from the Pflicht and XRechnung guides",
       "workflow": {
         "status": "completed",
         "conclusion": "success",
-        "updated_at": "2026-12-13T21:51:55Z"
+        "updated_at": "2026-12-16T00:21:24Z"
       }
     },
     "GerardD95/hiring-signals": {
       "stars": 0,
       "open_issues": 0,
-      "pushed_at": "2026-12-14T22:59:19Z",
+      "pushed_at": "2026-12-15T21:39:51Z",
       "archived": false,
-      "last_commit": "2026-12-14T08:44:21Z",
-      "last_commit_message": "Polish: dedupe locations, diverse signals table, compact mobile rows, linked stats, premium copy",
+      "last_commit": "2026-12-15T21:39:48Z",
+      "last_commit_message": "Premium on sale: EUR 9/month Gumroad membership linked from every page",
       "workflow": {
         "status": "completed",
         "conclusion": "success",
-        "updated_at": "2026-12-14T08:45:09Z"
+        "updated_at": "2026-12-15T21:42:00Z"
       }
     },
     "GerardD95/pricing-watch": {
       "stars": 0,
       "open_issues": 0,
-      "pushed_at": "2026-12-14T22:42:11Z",
+      "pushed_at": "2026-12-16T01:13:24Z",
       "archived": false,
-      "last_commit": "2026-12-14T22:42:10Z",
-      "last_commit_message": "data: daily snapshot 2026-12-14",
+      "last_commit": "2026-12-16T01:13:23Z",
+      "last_commit_message": "data: daily snapshot 2026-12-16",
       "workflow": {
         "status": "completed",
-        "conclusion": "success",
-        "updated_at": "2026-12-14T22:42:22Z"
+        "conclusion": "failure",
+        "updated_at": "2026-12-16T01:13:31Z"
       }
     },
     "GerardD95/seller-fee-calculators": {
@@ -614,16 +614,16 @@
     "GerardD95/zzp-calculators": {
       "stars": 0,
       "open_issues": 0,
-      "pushed_at": "2026-12-13T21:55:57Z",
+      "pushed_at": "2026-12-15T15:15:20Z",
       "archived": false,
-      "last_commit": "2026-12-13T21:55:56Z",
-      "last_commit_message": "Polish: collapse AOV/pensioen options, compact period toggle, smaller headline, nav fade",
+      "last_commit": "2026-12-15T15:15:17Z",
+      "last_commit_message": "Link the paid ZZP Jaarplanner 2027 from every calculator and guide (config/payment.json); free tools unchanged",
       "workflow": {
         "status": "completed",
         "conclusion": "success",
-        "updated_at": "2026-12-13T21:56:31Z"
+        "updated_at": "2026-12-15T15:15:57Z"
       }
     }
   },
-  "github_refreshed_at": "2026-12-15T10:04:50Z"
+  "github_refreshed_at": "2026-12-16T05:56:42Z"
 }
