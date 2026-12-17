@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-16T09:22:03Z",
+  "generated_at": "2026-12-17T05:48:39Z",
   "stage_gates": [
     14,
     45,
@@ -522,6 +522,16 @@
       "done_on": null,
       "product": null,
       "link": "https://github.com/GerardD95/zzp-calculators/blob/main/distribution/DRAFTS.md"
+    },
+    {
+      "id": "portfolio-loop-paused",
+      "title": "Decide whether the portfolio loop runs: turn it back on twice a day, or record a deliberate pause",
+      "why": "The 3-hourly loop has been off since 16 Dec, so no review action, Monday metrics or stage gate gets done. Recommendation: re-enable it at 2 runs a day, doing only review actions and distribution with no new products (EUR 0). If the pause is deliberate, say so and the daily review moves to weekly.",
+      "status": "open",
+      "added": "2026-12-17",
+      "done_on": null,
+      "product": null,
+      "link": null
     }
   ],
   "github": {
