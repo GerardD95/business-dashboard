@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-17T05:48:39Z",
+  "generated_at": "2026-12-18T05:43:06Z",
   "stage_gates": [
     14,
     45,
@@ -516,7 +516,7 @@
     {
       "id": "post-distribution-drafts",
       "title": "Post 2 prepared drafts a week from your own accounts (about 20 minutes); this week: the LinkedIn posts in zzp-calculators and eu-accessibility-statement distribution/DRAFTS.md",
-      "why": "Recommended, free: no channel that reaches buyers works without a personal account (Reddit, Hacker News, LinkedIn, freelancer forums), so the 4 paid products have had no human visitors; the drafts are in each product's distribution folder",
+      "why": "Recommended, free: no channel that reaches buyers works without a personal account (Reddit, Hacker News, LinkedIn, freelancer forums), so the 4 paid products have had no human visitors; the drafts are in each product's distribution folder; also open Search Console \"Pages\" once before 27 Dec so the first day-14 gate has a real indexed count (a web search on 18 Dec found 0 pages indexed).",
       "status": "open",
       "added": "2026-12-16",
       "done_on": null,
