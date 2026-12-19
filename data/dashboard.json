@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-18T05:43:06Z",
+  "generated_at": "2026-12-19T05:43:24Z",
   "stage_gates": [
     14,
     45,
@@ -532,6 +532,16 @@
       "done_on": null,
       "product": null,
       "link": null
+    },
+    {
+      "id": "counter-opt-out-owner-browsers",
+      "title": "Open each product site once with ?me=1 in every browser you use",
+      "why": "Recommended by the 19 Dec review: visit counts stopped the day building stopped, so most counted visits were ours; opting out your browsers makes the numbers show real people only. 2 minutes, no cost.",
+      "status": "open",
+      "added": "2026-12-19",
+      "done_on": null,
+      "product": null,
+      "link": "https://gerardd95.github.io/business-dashboard/"
     }
   ],
   "github": {
