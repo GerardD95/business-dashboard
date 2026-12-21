@@ -604,27 +604,27 @@
     "GerardD95/hiring-signals": {
       "stars": 0,
       "open_issues": 0,
-      "pushed_at": "2026-12-15T21:39:51Z",
+      "pushed_at": "2026-12-21T12:34:29Z",
       "archived": false,
-      "last_commit": "2026-12-15T21:39:48Z",
-      "last_commit_message": "Premium on sale: EUR 9/month Gumroad membership linked from every page",
+      "last_commit": "2026-12-21T12:34:28Z",
+      "last_commit_message": "First-seen state 2026-12-21",
       "workflow": {
         "status": "completed",
         "conclusion": "success",
-        "updated_at": "2026-12-15T21:42:00Z"
+        "updated_at": "2026-12-21T12:35:01Z"
       }
     },
     "GerardD95/pricing-watch": {
       "stars": 0,
       "open_issues": 0,
-      "pushed_at": "2026-12-20T10:51:44Z",
+      "pushed_at": "2026-12-21T13:00:19Z",
       "archived": false,
-      "last_commit": "2026-12-20T10:51:43Z",
-      "last_commit_message": "data: daily snapshot 2026-12-20",
+      "last_commit": "2026-12-21T13:00:18Z",
+      "last_commit_message": "data: daily snapshot 2026-12-21",
       "workflow": {
         "status": "completed",
         "conclusion": "success",
-        "updated_at": "2026-12-20T10:51:57Z"
+        "updated_at": "2026-12-21T13:00:31Z"
       }
     },
     "GerardD95/seller-fee-calculators": {
@@ -654,5 +654,5 @@
       }
     }
   },
-  "github_refreshed_at": "2026-12-21T05:38:58Z"
+  "github_refreshed_at": "2026-12-21T15:17:00Z"
 }
