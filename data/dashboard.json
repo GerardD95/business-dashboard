@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-22T05:42:36Z",
+  "generated_at": "2026-12-23T05:48:19Z",
   "stage_gates": [
     14,
     45,
@@ -549,6 +549,16 @@
       "done_on": null,
       "product": null,
       "link": "https://gerardd95.github.io/business-dashboard/"
+    },
+    {
+      "id": "einvoice-2027-deadline-post",
+      "title": "Post about the German e-invoice deadline (1 Jan 2027) between 27 and 31 Dec",
+      "why": "From 1 Jan 2027 German businesses above €800,000 turnover must issue e-invoices; searches peak around that date and the EU E-Invoice Tool has no indexed pages yet. Recommendation: post the German Reddit draft D on r/selbststaendig (check its self-promotion rule) and, once the loop adds it, the LinkedIn/XING draft H, from your own accounts. Cost: €0, about 20 minutes.",
+      "status": "open",
+      "added": "2026-12-23",
+      "done_on": null,
+      "product": "eu-einvoice-tool",
+      "link": "https://github.com/GerardD95/eu-einvoice-tool/blob/main/distribution/DRAFTS.md"
     }
   ],
   "github": {
