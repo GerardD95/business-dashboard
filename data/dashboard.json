@@ -622,27 +622,27 @@
     "GerardD95/hiring-signals": {
       "stars": 0,
       "open_issues": 0,
-      "pushed_at": "2026-12-21T12:34:29Z",
+      "pushed_at": "2026-12-28T13:53:43Z",
       "archived": false,
-      "last_commit": "2026-12-21T12:34:28Z",
-      "last_commit_message": "First-seen state 2026-12-21",
+      "last_commit": "2026-12-28T13:53:42Z",
+      "last_commit_message": "First-seen state 2026-12-28",
       "workflow": {
         "status": "completed",
         "conclusion": "success",
-        "updated_at": "2026-12-21T12:35:01Z"
+        "updated_at": "2026-12-28T13:54:15Z"
       }
     },
     "GerardD95/pricing-watch": {
       "stars": 0,
       "open_issues": 0,
-      "pushed_at": "2026-12-27T11:49:59Z",
+      "pushed_at": "2026-12-28T14:19:12Z",
       "archived": false,
-      "last_commit": "2026-12-27T11:49:58Z",
-      "last_commit_message": "data: daily snapshot 2026-12-27",
+      "last_commit": "2026-12-28T14:19:11Z",
+      "last_commit_message": "data: daily snapshot 2026-12-28",
       "workflow": {
         "status": "completed",
         "conclusion": "success",
-        "updated_at": "2026-12-27T11:50:10Z"
+        "updated_at": "2026-12-28T14:19:25Z"
       }
     },
     "GerardD95/seller-fee-calculators": {
@@ -672,5 +672,5 @@
       }
     }
   },
-  "github_refreshed_at": "2026-12-28T06:29:19Z"
+  "github_refreshed_at": "2026-12-28T22:27:41Z"
 }
