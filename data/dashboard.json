@@ -29,8 +29,8 @@
         "revenue": 0,
         "notes": "Counter: 9 visits / 20 page views since 2026-12-13; referrers search 0, github 0, social 0, other 0, direct 9. Includes owner/bot visits; no search data without Search Console.",
         "history": [
-          6,
-          3,
+          8,
+          1,
           0
         ],
         "total_visits": 9,
@@ -66,8 +66,8 @@
         "revenue": 0,
         "notes": "Counter: 22 visits / 23 page views since 2026-12-13; referrers search 0, github 2, social 0, other 0, direct 20. Includes owner/bot visits; no search data without Search Console.",
         "history": [
-          11,
-          9,
+          16,
+          4,
           2
         ],
         "total_visits": 22,
@@ -102,8 +102,8 @@
         "revenue": 0,
         "notes": "Counter: 10 visits / 19 page views since 2026-12-13; referrers search 0, github 0, social 0, other 0, direct 10. Includes owner/bot visits; no search data without Search Console.",
         "history": [
-          2,
           5,
+          2,
           3
         ],
         "total_visits": 10,
@@ -211,6 +211,7 @@
         "notes": "Counter: 0 visits / 0 page views since 2026-12-15; referrers search 0, github 0, social 0, other 0, direct 0. Includes owner/bot visits; no search data without Search Console.",
         "history": [
           0,
+          0,
           0
         ],
         "total_visits": 0,
@@ -245,6 +246,7 @@
         "revenue": 0,
         "notes": "Counter: 0 visits / 0 page views since 2026-12-15; referrers search 0, github 0, social 0, other 0, direct 0. Includes owner/bot visits; no search data without Search Console.",
         "history": [
+          0,
           0,
           0
         ],
