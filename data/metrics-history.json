@@ -215,6 +215,18 @@
         "other": 0,
         "direct": 10
       }
+    },
+    {
+      "date": "2026-12-31",
+      "pv": 21,
+      "visits": 10,
+      "refs": {
+        "search": 0,
+        "github": 0,
+        "social": 0,
+        "other": 0,
+        "direct": 10
+      }
     }
   ],
   "cra-readiness-kit": [
@@ -424,6 +436,18 @@
     },
     {
       "date": "2026-12-30",
+      "pv": 23,
+      "visits": 22,
+      "refs": {
+        "search": 0,
+        "github": 2,
+        "social": 0,
+        "other": 0,
+        "direct": 20
+      }
+    },
+    {
+      "date": "2026-12-31",
       "pv": 23,
       "visits": 22,
       "refs": {
@@ -651,6 +675,18 @@
         "other": 0,
         "direct": 10
       }
+    },
+    {
+      "date": "2026-12-31",
+      "pv": 19,
+      "visits": 10,
+      "refs": {
+        "search": 0,
+        "github": 0,
+        "social": 0,
+        "other": 0,
+        "direct": 10
+      }
     }
   ],
   "zzp-calculators": [
@@ -869,6 +905,18 @@
         "other": 0,
         "direct": 0
       }
+    },
+    {
+      "date": "2026-12-31",
+      "pv": 1,
+      "visits": 0,
+      "refs": {
+        "search": 0,
+        "github": 0,
+        "social": 0,
+        "other": 0,
+        "direct": 0
+      }
     }
   ],
   "eu-accessibility-statement": [
@@ -1075,6 +1123,18 @@
         "other": 0,
         "direct": 0
       }
+    },
+    {
+      "date": "2026-12-31",
+      "pv": 3,
+      "visits": 2,
+      "refs": {
+        "search": 0,
+        "github": 0,
+        "social": 0,
+        "other": 0,
+        "direct": 2
+      }
     }
   ],
   "hiring-signals": [
@@ -1269,6 +1329,18 @@
         "other": 0,
         "direct": 0
       }
+    },
+    {
+      "date": "2026-12-31",
+      "pv": 41,
+      "visits": 11,
+      "refs": {
+        "search": 0,
+        "github": 0,
+        "social": 0,
+        "other": 0,
+        "direct": 11
+      }
     }
   ],
   "seller-fee-calculators": [
@@ -1462,6 +1534,18 @@
         "social": 0,
         "other": 0,
         "direct": 0
+      }
+    },
+    {
+      "date": "2026-12-31",
+      "pv": 16,
+      "visits": 10,
+      "refs": {
+        "search": 0,
+        "github": 0,
+        "social": 0,
+        "other": 0,
+        "direct": 10
       }
     }
   ]
