@@ -637,14 +637,14 @@
     "GerardD95/pricing-watch": {
       "stars": 0,
       "open_issues": 0,
-      "pushed_at": "2026-12-30T12:52:18Z",
+      "pushed_at": "2026-12-31T13:08:22Z",
       "archived": false,
-      "last_commit": "2026-12-30T12:52:17Z",
-      "last_commit_message": "data: daily snapshot 2026-12-30",
+      "last_commit": "2026-12-31T13:08:21Z",
+      "last_commit_message": "data: daily snapshot 2026-12-31",
       "workflow": {
         "status": "completed",
         "conclusion": "success",
-        "updated_at": "2026-12-30T12:52:31Z"
+        "updated_at": "2026-12-31T13:08:33Z"
       }
     },
     "GerardD95/seller-fee-calculators": {
@@ -674,5 +674,5 @@
       }
     }
   },
-  "github_refreshed_at": "2026-12-31T06:19:30Z"
+  "github_refreshed_at": "2026-12-31T19:49:52Z"
 }
