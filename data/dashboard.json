@@ -96,15 +96,15 @@
       "verdict": null,
       "next_action": null,
       "metrics": {
-        "weekly_visitors": 3,
+        "weekly_visitors": 0,
         "search_impressions": 0,
         "conversions": 0,
         "revenue": 0,
         "notes": "Counter: 10 visits / 19 page views since 2026-12-13; referrers search 0, github 0, social 0, other 0, direct 10. Includes owner/bot visits; no search data without Search Console.",
         "history": [
           7,
-          0,
-          3
+          3,
+          0
         ],
         "total_visits": 10,
         "total_pageviews": 19,
@@ -168,15 +168,15 @@
       "verdict": null,
       "next_action": null,
       "metrics": {
-        "weekly_visitors": 2,
+        "weekly_visitors": 1,
         "search_impressions": 0,
         "conversions": 0,
         "revenue": 0,
         "notes": "Counter: 2 visits / 3 page views since 2026-12-14; referrers search 0, github 0, social 0, other 0, direct 2. Includes owner/bot visits; no search data without Search Console.",
         "history": [
           0,
-          0,
-          2
+          1,
+          1
         ],
         "total_visits": 2,
         "total_pageviews": 3,
@@ -244,7 +244,7 @@
         "search_impressions": 0,
         "conversions": 0,
         "revenue": 0,
-        "notes": "Counter: 10 visits / 16 page views since 2026-12-15; referrers search 0, github 0, social 0, other 0, direct 10. Includes owner/bot visits; no search data without Search Console.",
+        "notes": "Counter: 10 visits / 16 page views since 2026-12-15; referrers search 0, github 0, social 0, other 0, direct 0. Includes owner/bot visits; no search data without Search Console.",
         "history": [
           0,
           0,
@@ -257,7 +257,7 @@
           "github": 0,
           "social": 0,
           "other": 0,
-          "direct": 10
+          "direct": 0
         }
       }
     }
