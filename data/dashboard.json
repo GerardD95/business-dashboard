@@ -244,7 +244,7 @@
         "search_impressions": 0,
         "conversions": 0,
         "revenue": 0,
-        "notes": "Counter: 10 visits / 16 page views since 2026-12-15; referrers search 0, github 0, social 0, other 0, direct 0. Includes owner/bot visits; no search data without Search Console.",
+        "notes": "Counter: 10 visits / 16 page views since 2026-12-15; referrers search 0, github 0, social 0, other 0, direct 10. Includes owner/bot visits; no search data without Search Console.",
         "history": [
           0,
           0,
@@ -257,7 +257,7 @@
           "github": 0,
           "social": 0,
           "other": 0,
-          "direct": 0
+          "direct": 10
         }
       }
     }
